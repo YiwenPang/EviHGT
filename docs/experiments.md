@@ -8,7 +8,7 @@ The development figures summarize runs from the original research implementation
 
 The main comparison measures ranking of observed positives against unlabeled candidates on development panels from five overlapping folds of repeat R0.
 
-The [HGTDR-adapted-contra implementation](../experiments/hgtdr_contra/) trains a separate model on recorded contraindications. The main comparison includes that model on the same contra candidates as the other methods. The saved-prediction and stratified figures show the original comparison set.
+The [HGTDR-adapted-contra implementation](../experiments/hgtdr_contra/) trains a separate model on recorded contraindications. The main comparison includes that model on the same contra candidates as the other methods. The paired AP difference plot also includes this model. The ROC/PR and candidate-size plots retain the original method set.
 
 ## Implemented development protocol
 
@@ -64,6 +64,8 @@ Each point is a disease-macro average for one R0 fold in the original comparison
 The figure gives EviHGT AP minus comparator AP for each disease and counts lower, tied and higher values. The descriptive comparison covers all eligible diseases and uses a tie tolerance of `1e-12`.
 
 The cumulative curves show the fraction of diseases whose AP difference is at or below each horizontal-axis value. Positive differences favor EviHGT. For example, a point at (0.10, 0.70) means that 70% of diseases have a difference no greater than 0.10. The jump at zero reflects tied scores. Against HGT-D1, support has 793 higher, 585 tied and 319 lower values across 1,697 diseases. Counts describe how often each outcome occurs; the horizontal spread also shows the size of the differences.
+
+For the 314 contraindication diseases, EviHGT had higher AP than HGTDR-adapted-contra for 50 diseases, tied for 99 and had lower AP for 165. The mean paired difference was −0.0463.
 
 ![Paired disease differences](figures/experiments/fig05_disease_heterogeneity.svg)
 

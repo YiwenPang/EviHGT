@@ -267,7 +267,7 @@ python main.py --offline
 
 ![图 2　证据注意力、图 Transformer 和路径 Transformer](docs/figures/manuscript/figure02-zh.svg)
 
-图 2 展示证据注意力、图 Transformer 和路径 Transformer。中英文图中的 `Drop.` 均为 `Dropout` 的缩写。2026 年 11 月 28 日版图集提供稿件所用的 SVG、PNG 预览、单页 PDF 和可编辑的 Visio 图源。 [论文图 1–11](docs/manuscript_figures.zh-CN.md)
+图 2 展示证据注意力、图 Transformer 和路径 Transformer。中英文图中的 `Drop.` 均为 `Dropout` 的缩写。2026 年 11 月 30 日版图集提供稿件所用的 SVG、PNG 预览、单页 PDF 和可编辑的 Visio 图源。 [论文图 1–11](docs/manuscript_figures.zh-CN.md)
 
 完整模型结合来源感知的证据聚合、True/False/Both/Unknown 四值事实表示、查询条件化图层和有界路径编码，并使用冻结的化学结构与疾病名称向量作为节点特征。事实逻辑可用时，四种直接逻辑变换采用等权平均；学习得到的事实质量进入边上下文。[模型公式与消融定义](docs/model.md)
 
@@ -292,6 +292,10 @@ python main.py --offline
 在输入与预算匹配的比较中，EviHGT 的 support AP 相比 HGT-D1 提高 3.81 个百分点，相比 PairMLP-D1 提高 5.02 个百分点，同时由一个模型输出 support 和 contra 排名。这些差异对应相同条件下完整 EviHGT 模型的表现。[实验图与评估协议](docs/experiments.md)
 
 <a id="cold-disease-results"></a>
+
+![图 8　治疗支持与禁忌证的逐疾病 AP 差值](docs/figures/manuscript/figure08-zh.svg)
+
+图 8 按疾病比较 AP。在 314 个可评估禁忌证疾病中，EviHGT 的 AP 在 50 个疾病上高于 HGTDR-adapted-contra，99 个持平，165 个更低。[图 8 可编辑 Visio 源图](docs/figures/manuscript/figure08-zh.vsdx)
 
 ## 冷启动疾病结果
 

@@ -1,5 +1,5 @@
 {
-  "revision_date": "2026-11-28",
+  "revision_date": "2026-11-30",
   "description": "Outlined SVG artwork embedded in the corresponding complete manuscripts, with PNG previews and single-page vector PDFs. Source members identify internal Word media paths.",
   "language_note": "Figures 1 and 2 retain the original technical labels, including Drop. for Dropout. The language editions share data, evaluation definitions, method identifiers, metric names and mathematical notation.",
   "figures": [
@@ -94,9 +94,9 @@
       "svg": "figure08-en.svg",
       "png": "figure08-en.png",
       "pdf": "figure08-en.pdf",
-      "svg_sha256": "d19b9f92937c0cf8a6f92d2fc2ff043bd43f24564acd1afa1c71bbeacf9bb6e1",
-      "png_sha256": "76b6cd358f454c9d15640e8be291c4373465f52d6bee7566c271798e6b43653a",
-      "pdf_sha256": "4950e723ac426030f75efccf40c2fae10125a8e25a0f4a55d24a9c5c69e6d0c5",
+      "svg_sha256": "97caca7e63b453f31c421e6484f50da5e46e6ecdb5f458d5a372f74d1da59f4e",
+      "png_sha256": "68b779c6ca988d914faf158b5554e257a913b1e940dc901615f55c5ac33a5466",
+      "pdf_sha256": "79f5e293541e7bbc874b5b32aac3d03be0c6bccbd7e9aa0d4ad04775c17e3b23",
       "source_member": "word/media/image8.svg"
     },
     {
@@ -226,9 +226,9 @@
       "svg": "figure08-zh.svg",
       "png": "figure08-zh.png",
       "pdf": "figure08-zh.pdf",
-      "svg_sha256": "9475013efb326e228941c5a9c8f810283210a2c72810b8f165d470ed2a0e7b5b",
-      "png_sha256": "e6ec774f95782a1d97721f62cdf0da17150a495ffd0e12e1fc6cf63359e219d8",
-      "pdf_sha256": "b868743abec29f487f709c43ddcea8fd7e6a13b7d33d5841184785b610d4c94b",
+      "svg_sha256": "3bd1bad2beb542fd84c066cf7c73f80f79810ba05e3581e11ec29ac9dc4af211",
+      "png_sha256": "47d26df2f0158aa09cceaf2ea34947321f113f11abf2c9a7477e8f949ad33479",
+      "pdf_sha256": "c3aef159a303de519aaacbd257915dab492fd091157626e6cb037a860b546077",
       "source_member": "word/media/image16.svg"
     },
     {
@@ -302,6 +302,22 @@
       "language": "zh",
       "file": "protocol-zh.vsdx",
       "sha256": "716123827a652d58546396cae37d84fb3c063ed255c16743b6b470e4812f62d1"
+    },
+    {
+      "figures": [
+        8
+      ],
+      "language": "en",
+      "file": "figure08-en.vsdx",
+      "sha256": "88cc06cd14f46363f2d3f47b7265a6aff92c661da2f2d0375eebd47e7e9e8fd5"
+    },
+    {
+      "figures": [
+        8
+      ],
+      "language": "zh",
+      "file": "figure08-zh.vsdx",
+      "sha256": "af5a11593f6bc80e26fa086170bee9c9bd005d6d011999d5304e6e09379cd351"
     }
   ]
 }

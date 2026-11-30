@@ -2,7 +2,7 @@
 
 <sub>[简体中文](manuscript_figures.zh-CN.md)</sub>
 
-This set follows Figures 1–11 in the 28 November 2026 manuscript revision. Each SVG is the vector artwork embedded in the corresponding language edition, with text converted to outlines to preserve typography. PNG files provide previews, and each PDF contains one figure on one page. [File checksums](figures/manuscript/manifest.json)
+This set follows Figures 1–11 in the 30 November 2026 manuscript revision. Each SVG is the vector artwork embedded in the corresponding language edition, with text converted to outlines to preserve typography. PNG files provide previews, and each PDF contains one figure on one page. [File checksums](figures/manuscript/manifest.json)
 
 Figures 1 and 2 retain the original operator labels. In Figure 2, `src` and `dst` mark the source and destination nodes, and `Drop.` stands for `Dropout`. Method identifiers, metric names and mathematical notation are shared across the language versions. Corresponding figures use the same data and evaluation definitions.
 
@@ -29,4 +29,6 @@ Each architecture file contains two pages for Figures 1 and 2. Figure 3 has its 
 - Figures 1 and 2. [English Visio](figures/manuscript/architecture-en.vsdx) · [Chinese Visio](figures/manuscript/architecture-zh.vsdx)
 - Figure 3. [English Visio](figures/manuscript/protocol-en.vsdx) · [Chinese Visio](figures/manuscript/protocol-zh.vsdx)
 
-The development result table includes HGTDR-adapted-contra. Figures 4, 5, 8, 9 and 10 retain the original comparison group, with HGTDR-adapted contributing support results. The table reports the separately trained contraindication model. [Development results](../README.md#development-results)
+- Figure 8. [English Visio](figures/manuscript/figure08-en.vsdx) · [Chinese Visio](figures/manuscript/figure08-zh.vsdx)
+
+Figure 8 uses HGTDR-adapted for treatment support and HGTDR-adapted-contra for contraindication. Figures 4, 5, 9 and 10 retain the original comparison group, in which HGTDR-adapted contributed support results. [Development results](../README.md#development-results)

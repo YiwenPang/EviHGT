@@ -4,7 +4,7 @@
 
 <sub>[English](manuscript_figures.md)</sub>
 
-本图集对应 2026 年 11 月 28 日修订稿的图 1–11。各 SVG 是相应语言稿件中实际嵌入的矢量图，图中文字转为轮廓以保留原有字形。各图另有 PNG 预览和单页 PDF。 [文件校验值](figures/manuscript/manifest.json)
+本图集对应 2026 年 11 月 30 日修订稿的图 1–11。各 SVG 是相应语言稿件中实际嵌入的矢量图，图中文字转为轮廓以保留原有字形。各图另有 PNG 预览和单页 PDF。 [文件校验值](figures/manuscript/manifest.json)
 
 图 1 和图 2 沿用原图的算子标注。图 2 中的 `src` 和 `dst` 分别表示源节点和目标节点，`Drop.` 是 `Dropout` 的缩写。两种语言版本采用相同的数据和评估口径，方法标识、指标名称和数学符号保持一致。
 
@@ -33,4 +33,6 @@
 - 图 1 和图 2。 [英文 Visio](figures/manuscript/architecture-en.vsdx) · [中文 Visio](figures/manuscript/architecture-zh.vsdx)
 - 图 3。 [英文 Visio](figures/manuscript/protocol-en.vsdx) · [中文 Visio](figures/manuscript/protocol-zh.vsdx)
 
-开发集结果表包含 HGTDR-adapted-contra。图 4、5、8、9 和 10 沿用原有对比方法，其中 HGTDR-adapted 提供治疗支持结果。单独训练的禁忌证模型在结果表中报告。 [开发集结果](../README.zh-CN.md#development-results)
+- 图 8。[英文 Visio](figures/manuscript/figure08-en.vsdx) · [中文 Visio](figures/manuscript/figure08-zh.vsdx)
+
+图 8 的治疗支持面板使用 HGTDR-adapted，禁忌证面板使用单独训练的 HGTDR-adapted-contra。图 4、5、9 和 10 沿用原比较组，其中 HGTDR-adapted 提供治疗支持结果。 [开发集结果](../README.zh-CN.md#development-results)

@@ -246,7 +246,7 @@ Offline preparation requires the exact pinned Open Targets and encoder files; it
 
 ![Figure 2. Evidence attention, graph Transformer and path Transformer](docs/figures/manuscript/figure02-en.svg)
 
-Figure 2 shows the attention and path layers. In both language editions, `Drop.` abbreviates `Dropout`. The 28 November 2026 figure set includes the manuscript SVGs, PNG previews, single-page PDFs and editable Visio diagrams. [Manuscript Figures 1–11](docs/manuscript_figures.md)
+Figure 2 shows the attention and path layers. In both language editions, `Drop.` abbreviates `Dropout`. The 30 November 2026 figure set includes the manuscript SVGs, PNG previews, single-page PDFs and editable Visio diagrams. [Manuscript Figures 1–11](docs/manuscript_figures.md)
 
 The full model combines provenance-aware evidence pooling, four-valued fact representations (True, False, Both and Unknown), query-conditioned graph layers, and bounded path encoding. It can use frozen chemical and disease-name embeddings as node features. When fact logic is available, the four direct logic transforms are averaged with equal weights. Learned fact masses enter the edge context. [Model equations and ablations](docs/model.md)
 
@@ -269,6 +269,10 @@ As in the manuscript, **bold** marks the best value in each metric column; <ins>
 | Popularity | 0.828239 | 0.789221 | 0.864763 | 0.932036 | 0.893040 | 0.934880 |
 
 In the input- and budget-matched comparison, EviHGT raises support AP by 3.81 percentage points over HGT-D1 and 5.02 over PairMLP-D1, while producing support and contraindication rankings from one model. These differences measure the full EviHGT model under matched conditions. [Experiment figures and evaluation protocol](docs/experiments.md)
+
+![Figure 8. Per-disease AP differences for treatment support and contraindication](docs/figures/manuscript/figure08-en.svg)
+
+Figure 8 compares AP within each disease. Against HGTDR-adapted-contra, EviHGT had higher AP for 50 of the 314 contraindication diseases, tied for 99 and had lower AP for 165. [Editable Figure 8](docs/figures/manuscript/figure08-en.vsdx)
 
 ## Cold-disease results
 
