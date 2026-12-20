@@ -54,7 +54,7 @@ Linux 使用：
 
 ```sh
 python -m pip install --upgrade pip
-python -m pip install "torch>=2.7,<3" --index-url https://download.pytorch.org/whl/cu128
+python -m pip install "torch>=2.7,<2.14" --index-url https://download.pytorch.org/whl/cu128
 python -m pip install -r requirements-preprocess.txt
 python check_environment.py --device cuda
 ```
@@ -64,7 +64,7 @@ python check_environment.py --device cuda
 `requirements-preprocess.txt` 包含训练依赖、XML 解析、RDKit 和冻结编码器推理库。已有完整便携语料时，安装 `requirements.txt` 即可。仅使用 CPU 时，将 PyTorch 安装命令替换为：
 
 ```sh
-python -m pip install "torch>=2.6,<3" --index-url https://download.pytorch.org/whl/cpu
+python -m pip install "torch==2.13.0" --index-url https://download.pytorch.org/whl/cpu
 ```
 
 该环境使用 `python check_environment.py --device cpu` 检查。
@@ -115,6 +115,8 @@ python main.py --smoke
 <a id="tests"></a>
 
 ## 测试
+
+匹配对照和测试使用 PyG 2.8.0.post1，其导入过程调用了 PyTorch 2.16.0 测试环境中缺失的 `torch.jit.script`。CPU 测试固定使用 PyTorch 2.13.0，研究工作站使用 2.13.0+cu132。若使用其他 CUDA 构建，请先安装适配驱动的 PyTorch，再安装测试或对照实验依赖。
 
 前面的 smoke 命令用于检查主工作流。运行完整软件测试集时，安装测试依赖并执行：
 

@@ -52,7 +52,7 @@ For an NVIDIA GPU with a driver compatible with CUDA 12.8, install the CUDA buil
 
 ```sh
 python -m pip install --upgrade pip
-python -m pip install "torch>=2.7,<3" --index-url https://download.pytorch.org/whl/cu128
+python -m pip install "torch>=2.7,<2.14" --index-url https://download.pytorch.org/whl/cu128
 python -m pip install -r requirements-preprocess.txt
 python check_environment.py --device cuda
 ```
@@ -62,7 +62,7 @@ Use the [official PyTorch installer](https://pytorch.org/get-started/locally/) t
 `requirements-preprocess.txt` includes XML parsing, RDKit and the frozen encoder libraries as well as training dependencies. An existing portable corpus needs `requirements.txt`. For a CPU-only installation, replace the PyTorch install command with:
 
 ```sh
-python -m pip install "torch>=2.6,<3" --index-url https://download.pytorch.org/whl/cpu
+python -m pip install "torch==2.13.0" --index-url https://download.pytorch.org/whl/cpu
 ```
 
 Check that environment with `python check_environment.py --device cpu`.
@@ -108,6 +108,8 @@ python main.py --smoke
 This runs the FULL model for three optimizer updates on a tiny synthetic corpus, then produces development metrics, rankings, path explanations and an HTML report under `outputs/smoke/`. It uses CPU and needs neither the four databases nor network access. Its output is marked `SYNTHETIC_TEST_ONLY`; it checks the software workflow, not reconstruction of the original databases or biomedical performance. You can run it before downloading data.
 
 ## Tests
+
+The matched controls and tests use PyG 2.8.0.post1, which calls `torch.jit.script` during import. This API was absent in the PyTorch 2.16.0 test environment. CPU tests use PyTorch 2.13.0 and the research workstation used 2.13.0+cu132. For other CUDA builds, install a driver-compatible PyTorch build before installing the test or comparison dependencies.
 
 The smoke command above checks the main workflow. For the complete software test suite, install the test dependencies and run:
 

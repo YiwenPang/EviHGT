@@ -1,3 +1,5 @@
 -r requirements-preprocess.txt
 pytest>=8,<10
+# Keep PyG comparisons within the tested PyTorch release range.
+torch>=2.6,<2.14
 torch-geometric==2.8.0.post1
