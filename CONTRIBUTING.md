@@ -4,10 +4,10 @@ Install the appropriate [PyTorch build](README.md#installation) and `requirement
 
 ```sh
 python check_environment.py --device cpu
-python -B -m pytest tests -q --basetemp outputs/pytest
+python -B -m pytest tests -q
 ```
 
-For changes that affect the published experiment code, also run `python experiments/run_checks.py`. The comparison-ledger check, `python experiments/audit/verify_r0.py`, requires only the Python standard library. These checks use synthetic fixtures and published metadata, so contributors do not need the licensed databases or a prepared research corpus.
+For changes that affect the published experiment code, also run `python experiments/run_checks.py`. For changes to the [paper results](experiments/paper/), run `python experiments/paper/verify.py` and check both README editions against the same aggregates. Preserve the split, task, checkpoint rule and candidate counts for each comparison. The inner development ledger and within-fold holdouts use different candidates. The comparison-ledger check, `python experiments/audit/verify_r0.py`, requires only the Python standard library. These checks use synthetic fixtures and published metadata, so contributors do not need the licensed databases or a prepared research corpus.
 
 Describe the behavior changed and give the commands used to check it. For changes to training or evaluation, identify the affected data fields, model components or metrics and update the corresponding equations and diagrams from the implemented behavior. Keep issue examples small and use synthetic fixtures. Place research inputs and run artifacts in the ignored `data/` and `outputs/` directories; do not commit licensed records or credentials.
 

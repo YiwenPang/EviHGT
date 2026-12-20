@@ -1,34 +1,35 @@
 # Manuscript figures
 
-<sub>[简体中文](manuscript_figures.zh-CN.md)</sub>
+[中文指南](manuscript_figures.zh-CN.md) · [Paper results and protocol](../experiments/paper/) · [Figure checksums](figures/paper/manifest.json)
 
-This set follows Figures 1–11 in the 30 November 2026 manuscript revision. Each SVG is the vector artwork embedded in the corresponding language edition, with text converted to outlines to preserve typography. PNG files provide previews, and each PDF contains one figure on one page. [File checksums](figures/manuscript/manifest.json)
+The main text uses Figures 1 to 5 and the supplement uses Figures S1 to S7. Both Word editions embed the SVG artwork. In Figure 2, `src` and `dst` mark source and destination nodes and `Drop.` stands for `Dropout`.
 
-Figures 1 and 2 retain the original operator labels. In Figure 2, `src` and `dst` mark the source and destination nodes, and `Drop.` stands for `Dropout`. Method identifiers, metric names and mathematical notation are shared across the language versions. Corresponding figures use the same data and evaluation definitions.
+<a id="editable-diagram-sources"></a>
 
-The analysis gallery includes additional views and historical studies under its own `fig01_...` to `fig16_...` filenames. [Analysis gallery](experiments.md)
+## Main figures
 
-| Figure | Subject | English | Chinese | Related explanation |
-| --- | --- | --- | --- | --- |
-| 1 | Overall architecture | [SVG](figures/manuscript/figure01-en.svg) · [PNG](figures/manuscript/figure01-en.png) · [PDF](figures/manuscript/figure01-en.pdf) | [SVG](figures/manuscript/figure01-zh.svg) · [PNG](figures/manuscript/figure01-zh.png) · [PDF](figures/manuscript/figure01-zh.pdf) | [Model](model.md) |
-| 2 | Evidence attention and path reasoning | [SVG](figures/manuscript/figure02-en.svg) · [PNG](figures/manuscript/figure02-en.png) · [PDF](figures/manuscript/figure02-en.pdf) | [SVG](figures/manuscript/figure02-zh.svg) · [PNG](figures/manuscript/figure02-zh.png) · [PDF](figures/manuscript/figure02-zh.pdf) | [Model](model.md) |
-| 3 | R0 development evaluation protocol | [SVG](figures/manuscript/figure03-en.svg) · [PNG](figures/manuscript/figure03-en.png) · [PDF](figures/manuscript/figure03-en.pdf) | [SVG](figures/manuscript/figure03-zh.svg) · [PNG](figures/manuscript/figure03-zh.png) · [PDF](figures/manuscript/figure03-zh.pdf) | [Protocol](experiments.md#implemented-development-protocol) |
-| 4 | Disease-macro ROC and PR curves | [SVG](figures/manuscript/figure04-en.svg) · [PNG](figures/manuscript/figure04-en.png) · [PDF](figures/manuscript/figure04-en.pdf) | [SVG](figures/manuscript/figure04-zh.svg) · [PNG](figures/manuscript/figure04-zh.png) · [PDF](figures/manuscript/figure04-zh.pdf) | [Curves](experiments.md#saved-prediction-roc-and-pr-curves) |
-| 5 | Within-fold ranking metrics | [SVG](figures/manuscript/figure05-en.svg) · [PNG](figures/manuscript/figure05-en.png) · [PDF](figures/manuscript/figure05-en.pdf) | [SVG](figures/manuscript/figure05-zh.svg) · [PNG](figures/manuscript/figure05-zh.png) · [PDF](figures/manuscript/figure05-zh.pdf) | [Fold profiles](experiments.md#fold-profiles) |
-| 6 | Evidence and path coverage | [SVG](figures/manuscript/figure06-en.svg) · [PNG](figures/manuscript/figure06-en.png) · [PDF](figures/manuscript/figure06-en.pdf) | [SVG](figures/manuscript/figure06-zh.svg) · [PNG](figures/manuscript/figure06-zh.png) · [PDF](figures/manuscript/figure06-zh.pdf) | [Fixed diagnostics](experiments.md#historical-diagnostic-exposure) |
-| 7 | Training loss by sampling stage | [SVG](figures/manuscript/figure07-en.svg) · [PNG](figures/manuscript/figure07-en.png) · [PDF](figures/manuscript/figure07-en.pdf) | [SVG](figures/manuscript/figure07-zh.svg) · [PNG](figures/manuscript/figure07-zh.png) · [PDF](figures/manuscript/figure07-zh.pdf) | [Training loss](experiments.md#training-loss-by-sampling-stage) |
-| 8 | Per-disease AP differences | [SVG](figures/manuscript/figure08-en.svg) · [PNG](figures/manuscript/figure08-en.png) · [PDF](figures/manuscript/figure08-en.pdf) | [SVG](figures/manuscript/figure08-zh.svg) · [PNG](figures/manuscript/figure08-zh.png) · [PDF](figures/manuscript/figure08-zh.pdf) | [Cumulative curves](experiments.md#paired-disease-differences) |
-| 9 | Ranking by candidate-set size | [SVG](figures/manuscript/figure09-en.svg) · [PNG](figures/manuscript/figure09-en.png) · [PDF](figures/manuscript/figure09-en.pdf) | [SVG](figures/manuscript/figure09-zh.svg) · [PNG](figures/manuscript/figure09-zh.png) · [PDF](figures/manuscript/figure09-zh.pdf) | [Candidate strata](experiments.md#candidate-strata-and-disease-counts) |
-| 10 | Contra AP and aggregation | [SVG](figures/manuscript/figure10-en.svg) · [PNG](figures/manuscript/figure10-en.png) · [PDF](figures/manuscript/figure10-en.pdf) | [SVG](figures/manuscript/figure10-zh.svg) · [PNG](figures/manuscript/figure10-zh.png) · [PDF](figures/manuscript/figure10-zh.pdf) | [Aggregation](experiments.md#contra-ap-aggregation-across-methods) |
-| 11 | Full candidate rankings for three diseases | [SVG](figures/manuscript/figure11-en.svg) · [PNG](figures/manuscript/figure11-en.png) · [PDF](figures/manuscript/figure11-en.pdf) | [SVG](figures/manuscript/figure11-zh.svg) · [PNG](figures/manuscript/figure11-zh.png) · [PDF](figures/manuscript/figure11-zh.pdf) | [Case rankings](experiments.md#case-rankings) |
+Each Visio file for Figures 1 and 2 includes the portrait manuscript layout as vector outlines on page 1 and the editable wide source diagram on page 2. The other Visio files each contain a single page with editable text and shapes.
 
-## Editable diagram sources
+| Figure | Subject | English | Chinese |
+| --- | --- | --- | --- |
+| 1 | EviHGT architecture | [SVG](figures/paper/Figure1-en.svg) · [PNG](figures/paper/Figure1-en.png) · [PDF](figures/paper/Figure1-en.pdf) · [Visio](figures/paper/Figure1-en.vsdx) | [SVG](figures/paper/Figure1-zh.svg) · [PNG](figures/paper/Figure1-zh.png) · [PDF](figures/paper/Figure1-zh.pdf) · [Visio](figures/paper/Figure1-zh.vsdx) |
+| 2 | Evidence attention and path reasoning | [SVG](figures/paper/Figure2-en.svg) · [PNG](figures/paper/Figure2-en.png) · [PDF](figures/paper/Figure2-en.pdf) · [Visio](figures/paper/Figure2-en.vsdx) | [SVG](figures/paper/Figure2-zh.svg) · [PNG](figures/paper/Figure2-zh.png) · [PDF](figures/paper/Figure2-zh.pdf) · [Visio](figures/paper/Figure2-zh.vsdx) |
+| 3 | Fixed-endpoint AP differences on held-out pairs | [SVG](figures/paper/Figure3-en.svg) · [PNG](figures/paper/Figure3-en.png) · [PDF](figures/paper/Figure3-en.pdf) · [Visio](figures/paper/Figure3-en.vsdx) | [SVG](figures/paper/Figure3-zh.svg) · [PNG](figures/paper/Figure3-zh.png) · [PDF](figures/paper/Figure3-zh.pdf) · [Visio](figures/paper/Figure3-zh.vsdx) |
+| 4 | Development coverage and path sensitivity | [SVG](figures/paper/Figure4-en.svg) · [PNG](figures/paper/Figure4-en.png) · [PDF](figures/paper/Figure4-en.pdf) · [Visio](figures/paper/Figure4-en.vsdx) | [SVG](figures/paper/Figure4-zh.svg) · [PNG](figures/paper/Figure4-zh.png) · [PDF](figures/paper/Figure4-zh.pdf) · [Visio](figures/paper/Figure4-zh.vsdx) |
+| 5 | Rankings for three diseases | [SVG](figures/paper/Figure5-en.svg) · [PNG](figures/paper/Figure5-en.png) · [PDF](figures/paper/Figure5-en.pdf) · [Visio](figures/paper/Figure5-en.vsdx) | [SVG](figures/paper/Figure5-zh.svg) · [PNG](figures/paper/Figure5-zh.png) · [PDF](figures/paper/Figure5-zh.pdf) · [Visio](figures/paper/Figure5-zh.vsdx) |
 
-Each architecture file contains two pages for Figures 1 and 2. Figure 3 has its own evaluation protocol diagram.
+## Supplementary figures
 
-- Figures 1 and 2. [English Visio](figures/manuscript/architecture-en.vsdx) · [Chinese Visio](figures/manuscript/architecture-zh.vsdx)
-- Figure 3. [English Visio](figures/manuscript/protocol-en.vsdx) · [Chinese Visio](figures/manuscript/protocol-zh.vsdx)
+| Figure | Subject | English | Chinese |
+| --- | --- | --- | --- |
+| S1 | Inner development protocol | [SVG](figures/paper/FigureS1-en.svg) · [PNG](figures/paper/FigureS1-en.png) · [PDF](figures/paper/FigureS1-en.pdf) · [Visio](figures/paper/FigureS1-en.vsdx) | [SVG](figures/paper/FigureS1-zh.svg) · [PNG](figures/paper/FigureS1-zh.png) · [PDF](figures/paper/FigureS1-zh.pdf) · [Visio](figures/paper/FigureS1-zh.vsdx) |
+| S2 | Training loss by sampling phase | [SVG](figures/paper/FigureS2-en.svg) · [PNG](figures/paper/FigureS2-en.png) · [PDF](figures/paper/FigureS2-en.pdf) · [Visio](figures/paper/FigureS2-en.vsdx) | [SVG](figures/paper/FigureS2-zh.svg) · [PNG](figures/paper/FigureS2-zh.png) · [PDF](figures/paper/FigureS2-zh.pdf) · [Visio](figures/paper/FigureS2-zh.vsdx) |
+| S3 | Development ROC and PR curves | [SVG](figures/paper/FigureS3-en.svg) · [PNG](figures/paper/FigureS3-en.png) · [PDF](figures/paper/FigureS3-en.pdf) · [Visio](figures/paper/FigureS3-en.vsdx) | [SVG](figures/paper/FigureS3-zh.svg) · [PNG](figures/paper/FigureS3-zh.png) · [PDF](figures/paper/FigureS3-zh.pdf) · [Visio](figures/paper/FigureS3-zh.vsdx) |
+| S4 | Within-fold development metrics | [SVG](figures/paper/FigureS4-en.svg) · [PNG](figures/paper/FigureS4-en.png) · [PDF](figures/paper/FigureS4-en.pdf) · [Visio](figures/paper/FigureS4-en.vsdx) | [SVG](figures/paper/FigureS4-zh.svg) · [PNG](figures/paper/FigureS4-zh.png) · [PDF](figures/paper/FigureS4-zh.pdf) · [Visio](figures/paper/FigureS4-zh.vsdx) |
+| S5 | Per-disease AP differences | [SVG](figures/paper/FigureS5-en.svg) · [PNG](figures/paper/FigureS5-en.png) · [PDF](figures/paper/FigureS5-en.pdf) · [Visio](figures/paper/FigureS5-en.vsdx) | [SVG](figures/paper/FigureS5-zh.svg) · [PNG](figures/paper/FigureS5-zh.png) · [PDF](figures/paper/FigureS5-zh.pdf) · [Visio](figures/paper/FigureS5-zh.vsdx) |
+| S6 | AP and NDCG by candidate count | [SVG](figures/paper/FigureS6-en.svg) · [PNG](figures/paper/FigureS6-en.png) · [PDF](figures/paper/FigureS6-en.pdf) · [Visio](figures/paper/FigureS6-en.vsdx) | [SVG](figures/paper/FigureS6-zh.svg) · [PNG](figures/paper/FigureS6-zh.png) · [PDF](figures/paper/FigureS6-zh.pdf) · [Visio](figures/paper/FigureS6-zh.vsdx) |
+| S7 | Contra AP and fold coverage | [SVG](figures/paper/FigureS7-en.svg) · [PNG](figures/paper/FigureS7-en.png) · [PDF](figures/paper/FigureS7-en.pdf) · [Visio](figures/paper/FigureS7-en.vsdx) | [SVG](figures/paper/FigureS7-zh.svg) · [PNG](figures/paper/FigureS7-zh.png) · [PDF](figures/paper/FigureS7-zh.pdf) · [Visio](figures/paper/FigureS7-zh.vsdx) |
 
-- Figure 8. [English Visio](figures/manuscript/figure08-en.vsdx) · [Chinese Visio](figures/manuscript/figure08-zh.vsdx)
+Figure 3 uses within-fold holdouts. Figures 4 and 5 use development candidates. All 16 unlabeled candidates in Figure 5 retained their U status after the literature and registry review. Figure S5 includes both task-specific HGTDR fits. Figures S3, S4, S6 and S7 retain the original group with HGTDR on Support only.
 
-Figure 8 uses HGTDR-adapted for treatment support and HGTDR-adapted-contra for contraindication. Figures 4, 5, 9 and 10 retain the original comparison group, in which HGTDR-adapted contributed support results. [Development results](../README.md#development-results)
+The [analysis gallery](experiments.md) uses independent filenames by study. The [30 November 2026 manifest](figures/manuscript/manifest.json) preserves the previous numbering. Its Figures 3, 7, 4, 5, 8, 9 and 10 now correspond to S1 through S7, respectively. Its Figure 11 corresponds to Figure 5.

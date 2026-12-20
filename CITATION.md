@@ -1,6 +1,6 @@
 # Citing EviHGT
 
-Identify the software as **EviHGT: Evidence-aware Heterogeneous Graph Transformer for Drug–Disease Association Ranking** and include the repository URL and commit SHA. For a new experiment, record the model variant, configuration, corpus identifier, training seed, software versions, hardware and precision. Formal paper citation metadata and a DOI are pending.
+Identify the software as **EviHGT: An evidence-aware heterogeneous graph Transformer for ranking therapeutic support and contraindications in drug repurposing** and include the repository URL and commit SHA. For a new experiment, record the model variant, configuration, corpus identifier, training seed, software versions, hardware and precision. Formal paper citation metadata and a DOI are pending.
 
 Cite the database releases used in the experiment. This study uses [OptimusKG release 2.0, DOI: 10.7910/DVN/IYNGEV](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/IYNGEV&version=2.0). Record the release information accompanying your authorized [DrugBank](https://go.drugbank.com/releases/latest) download; the study XML header gives version 5.1 and an export date of 2026-04-23, without identifying a patch release. The [data guide](docs/data.md) gives the source files and checksums.
 

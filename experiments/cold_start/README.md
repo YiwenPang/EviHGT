@@ -4,6 +4,8 @@
 
 [中文指南](README.zh-CN.md)
 
+[Table 5](../paper/#entity-holdouts-and-first-approval-cohort) reports fixed endpoints and adds PairMLP-D1 for all four splits. The commands below retain the original suite with development-selected HGTDR on the disease holdout. The 2020–2023 cohort uses a static graph and features. Its [drug omission analysis](../paper/cohort_omissions.csv) rechecks the candidate composition.
+
 The November 18, 2026 protocol defines four entity holdout cases. Each case starts with a fresh EviHGT FULL model. The earlier support-only cold-drug and cold-disease figures use a separate evaluation protocol. [Experiment figures](../../docs/experiments.md#historical-holdout-evaluation)
 
 <a id="从四个原始文件运行"></a>

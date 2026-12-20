@@ -4,6 +4,10 @@
 
 To reproduce a recorded result, use the original code, data, splits, features, seed, update budget, and evaluation panels for that run. The [software verification](#software-verification) section describes checks that run with synthetic fixtures and the published result ledger, without the research datasets.
 
+## Scope of the paper results
+
+[Tables 1, 2 and 5](../experiments/paper/) report fixed-endpoint within-fold scoring, a two-fold two-seed development study and entity holdouts with an endpoint-only comparator. The commands below run the original portable suites. Their development panels and checkpoint rules differ from the fixed-endpoint comparisons. Run `python experiments/paper/verify.py` to check the published aggregate tables locally without training. Matching individual fits requires the corresponding research panels, training arms and saved endpoint states.
+
 ## Before a run
 
 1. Record the source version and its commit or release identifier when available. Retain a copy or checksum of the configuration used for the run.
@@ -28,7 +32,7 @@ Completed stages under `stage_root` have file-hash receipts. Rerunning the same 
 
 Without `--experiment`, `main.py` runs one three-cycle FULL plan and completes the report after its final development evaluation. A fresh training invocation prepares missing inputs before entering that plan; validation, checkpoint evaluation and checkpoint resume require the existing corpus. `ablation.py` runs explicitly selected variants serially. All variants consume the same corpus and plan and use the same initialization seed. The common nominal parameter schema is retained even when a branch is bypassed; report effective computation as well as nominal parameter count.
 
-Use `main.py --experiment ablations`, `losses`, `comparisons`, or `cold` for the corresponding paper experiment, or select `all` for these four suites. Each command prepares its inputs from the same four databases and runs the selected models through evaluation and reporting. The [experiment commands](../experiments/README.md#run-from-the-source-databases) list the exact default folds, variants, native dependencies, and recovery options. These commands create new local results; the published tables remain records of the original research runs. Earlier learning-rate and pilot studies retain their archived procedures.
+Use `main.py --experiment ablations`, `losses`, `comparisons`, or `cold` for the corresponding portable experiment, or select `all` for these four suites. Each command prepares its inputs from the same four databases and runs the selected models through evaluation and reporting. The [experiment commands](../experiments/README.md#run-from-the-source-databases) list the exact default folds, variants, native dependencies, and recovery options. These commands create new local results; the published tables remain records of the original research runs. Earlier learning-rate and pilot studies retain their archived procedures.
 
 For an ablation comparison, keep data membership, sample sequence, feature availability, optimizer settings, total updates, candidate panels and metric definitions fixed. Record the exact variant ID.
 
@@ -115,7 +119,7 @@ Keep raw data, derived restricted inputs, checkpoints and predictions local unde
 
 Run `python main.py --smoke` for a CPU check of the main workflow. It builds a tiny synthetic corpus, performs three optimizer updates and produces development metrics, rankings, path explanations and an HTML report. The run is marked `SYNTHETIC_TEST_ONLY` and needs no databases or network. It tests software integration; it does not rebuild the original four raw files or measure biomedical performance.
 
-From the repository root, `python experiments/audit/verify_r0.py` checks the published five-fold ledger using only the Python standard library. After installing the [test dependencies](../README.md#tests), run `python experiments/run_checks.py` for the public model and experiment checks. These commands do not need the raw databases or a prepared research corpus. Passing them verifies the exercised software and published ledger; reproducing the paper's scores requires the matching research inputs listed in the [experiment guide](../experiments/README.md#inputs-for-the-paper-experiments).
+From the repository root, `python experiments/audit/verify_r0.py` checks the published five-fold ledger using only the Python standard library. After installing the [test dependencies](../README.md#tests), run `python experiments/run_checks.py` for the public model and experiment checks. These commands do not need the raw databases or a prepared research corpus. Passing them verifies the exercised software and published ledger; replaying the archived development runs requires the matching research inputs listed in the [experiment guide](../experiments/README.md#inputs-for-the-paper-experiments).
 
 The 46 tests in the initial release passed in the source directory and after relocation under an isolated Python invocation. Tests use synthetic fixtures and cover corpus schemas and hashes, label exclusions, direct/reverse target removal, fixed conditional records, feature masks, model gradients and ablations, metrics, console output and error handling.
 

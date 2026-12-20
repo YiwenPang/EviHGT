@@ -4,6 +4,8 @@
 
 [English](README.md)
 
+[表 5](../paper/README.zh-CN.md#entity-holdouts-and-first-approval-cohort)使用固定训练终点，四种划分均加入 PairMLP-D1。本页原实验命令在疾病留出中按开发集选择 HGTDR 检查点。2020–2023 年队列使用静态图与特征，[逐药剔除结果](../paper/cohort_omissions.csv)用于核对候选构成的影响。
+
 本目录按 2026 年 11 月 18 日的协议构建并评估四种实体留出场景，每个场景单独初始化 EviHGT FULL。[实验图集](../../docs/experiments.md#historical-holdout-evaluation)中较早的 support-only cold-drug 和 cold-disease 图使用另一套评估协议。
 
 <a id="run-from-the-four-source-files"></a>

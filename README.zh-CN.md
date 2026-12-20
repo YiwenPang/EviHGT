@@ -1,10 +1,30 @@
 # EviHGT
 
-[English](README.md) · [安装环境](#安装环境) · [运行完整主模型](#运行完整主模型) · [运行论文实验](#运行论文实验) · [查看结果](#查看结果) · [开发集结果](#development-results) · [冷启动结果](#cold-disease-results)
+[English](README.md) · [逐折留出结果](#held-out-results) · [论文图件](docs/manuscript_figures.zh-CN.md) · [安装环境](#安装环境) · [运行完整主模型](#运行完整主模型) · [运行论文实验](#运行论文实验) · [查看结果](#查看结果) · [开发集结果](#development-results) · [冷启动结果](#cold-disease-results)
 
-EviHGT 是用于药物–疾病关联排序的证据感知异构图 Transformer。针对一个药物–疾病查询，模型从 OptimusKG 和 DrugBank 结构化记录中提取子图，编码证据及其来源，并通过两个独立预测头分别给出治疗支持和禁忌相关关联分数。
+EviHGT 是用于药物重定位的证据感知异构图 Transformer。针对一个疾病，模型分别对治疗支持（Support）和已记录禁忌证（Contra）进行药物排序。Support 纳入直接来源包含 DrugCentral 或最高临床试验阶段至少为 II 期的适应证，含在研用途。图消息和路径步通过同一事实标识读取属性与来源，所选路径可追溯到相应记录。
 
-使用 `main.py` 即可完成原始数据准备、FULL 主模型在默认 R0F1 折上的三个周期训练、双任务开发集评估，以及药物排名、路径解释和 HTML 报告输出。以下命令均在仓库根目录执行。
+<a id="held-out-results"></a>
+
+## 逐折留出结果
+
+R0 五折的每个评估药病对均未进入当折训练和内层开发面板。不同折可以共享样本，封存的最终集未启用。按疾病先在可评估折内平均，再对 1,905 个 Support 疾病或 215 个 Contra 疾病等权平均。表 1 的 Δ 是 EviHGT 减比较方法的平均精度（AP）差，单位为百分点。95% 区间按疾病配对重抽样 10,000 次，固定训练结果和候选。
+
+| 方法 | Support AP | Δ Support [95% CI] | Contra AP | Δ Contra [95% CI] |
+| --- | ---: | ---: | ---: | ---: |
+| EviHGT | 0.8395 | — | 0.8796 | — |
+| HGT-D1 | 0.8074 | +3.21 [2.49, 3.94] | 0.8633 | +1.62 [−0.68, 3.99] |
+| PairMLP-D1 | 0.7830 | +5.65 [4.87, 6.44] | 0.8511 | +2.85 [0.15, 5.49] |
+| HGTDR（分任务） | **0.8734** | −3.39 [−4.20, −2.61] | **0.9185** | −3.90 [−6.07, −1.72] |
+| Popularity | 0.7526 | +8.69 [7.83, 9.52] | 0.8962 | −1.66 [−4.36, 1.09] |
+
+EviHGT、HGT-D1 与 PairMLP-D1 的输入、采样、损失和更新次数一致。EviHGT 的 Support AP 比两个匹配对照分别高 **3.21 和 5.65 个百分点**。Contra 相对 HGT-D1 的差值区间包含零。各方法都用预定训练终点。分任务训练的 HGTDR 采用不同的目标和更新预算，在两项任务上 AP 均最高。
+
+![图 3　不同候选范围下的逐折留出 AP 差值与配对区间](docs/figures/paper/Figure3-zh.svg)
+
+[完整协议与消融结果](experiments/paper/README.zh-CN.md) · [各组指标](experiments/paper/rankings.csv) · [配对区间](experiments/paper/paired_AP.csv)
+
+以下命令均在仓库根目录执行。默认的 `main.py` 从原始数据库开始，在 R0F1 单折训练 FULL 三个周期，评估两项开发集输出，并生成排名、路径解释和 HTML 报告。
 
 <a id="installation"></a>
 
@@ -100,8 +120,10 @@ python main.py --smoke
 
 ```sh
 python -m pip install -r requirements-dev.txt
-python -m pytest tests -q --basetemp outputs/pytest
+python -m pytest tests -q
 ```
+
+资源缓存测试会创建硬链接。请将临时目录放在支持硬链接的文件系统上，例如 Windows 的 NTFS。仓库位于 exFAT 时，可使用 NTFS 上的系统默认临时目录。
 
 [CI 工作流](.github/workflows/tests.yml) · [Python API](docs/python_api.md) · [模型卡](docs/model_card.md) · [参与开发](CONTRIBUTING.md) · [引用](CITATION.md)
 
@@ -127,7 +149,7 @@ python main.py
 
 默认命令在 R0F1 这一个折上训练 FULL：`R0` 表示第 0 次重复，`F1` 表示第 1 折，三个训练周期均属于该折。原始数据流程重建这一折的成员划分和固定采样计划。
 
-需要 CPU 训练时，添加 `--config configs/cpu.yaml`。如果特征准备也使用 CPU，请复制 `configs/raw.yaml`，将 `feature_device` 设为 `cpu`，并用 `--raw-config` 指定该文件。在 PyCharm 中选择同一解释器，将工作目录设为仓库根目录后运行 `main.py`。
+需要 CPU 训练时，添加 `--config configs/cpu.yaml`。如果特征准备也使用 CPU，请复制 `configs/raw.yaml`，设置 `feature_device: cpu`，并用 `--raw-config` 指定该文件。在 PyCharm 中选择同一解释器，将工作目录设为仓库根目录后运行 `main.py`。
 
 <a id="environment-and-measured-resources"></a>
 
@@ -180,6 +202,8 @@ R2 时间窗从首折训练日志创建计至末折完成回执；12 折时间�
 <a id="run-the-paper-experiments"></a>
 
 ## 运行论文实验
+
+公开流程中的 `comparisons` 对应补充表 S1 的内层开发比较，`ablations` 默认采用补充表 S7 的早期实验单元，`cold` 在疾病留出时按开发集选取 HGTDR。表 1、2、5 的评估范围和额外训练见[论文结果与复核说明](experiments/paper/README.zh-CN.md)。运行 `python experiments/paper/verify.py` 即可离线检查汇总数据。
 
 沿用上文列出的四个原始文件。每条命令按所选实验准备图和候选集、运行各项任务并生成报告。安装 `requirements-preprocess.txt` 时会一并安装实验调度所需的 `filelock`。
 
@@ -261,23 +285,35 @@ python main.py --offline
 
 ## 模型架构
 
-![EviHGT 架构中，共享融合表示输入两个独立预测头](docs/figures/manuscript/figure01-zh.svg)
+![图 1　由图消息和路径分支得到两个排序头共享的表示](docs/figures/paper/Figure1-zh.svg)
 
-[图 1 SVG](docs/figures/manuscript/figure01-zh.svg) · [图 1 PDF](docs/figures/manuscript/figure01-zh.pdf) · [图 2 SVG](docs/figures/manuscript/figure02-zh.svg) · [图 2 PDF](docs/figures/manuscript/figure02-zh.pdf) · [图 1 和图 2 的可编辑 Visio 源图](docs/figures/manuscript/architecture-zh.vsdx)
+![图 2　证据注意力、图 Transformer 与路径 Transformer](docs/figures/paper/Figure2-zh.svg)
 
-![图 2　证据注意力、图 Transformer 和路径 Transformer](docs/figures/manuscript/figure02-zh.svg)
+对适用的解剖部位与基因表达事实，四种源值变换各占 0.25。学习得到的四分量通过共享边上下文影响注意力和消息。记录观测位区分证据是否存在。图中没有同一解剖部位与基因同时具备两种极性的观测，Both 表示两种学习强度的乘积。两个任务均使用各自预测头的原始 logit 排序。[模型与公式](docs/model.md) · [正文图 1–5、补充图 S1–S7 及 Visio 源图](docs/manuscript_figures.zh-CN.md)
 
-图 2 展示证据注意力、图 Transformer 和路径 Transformer。中英文图中的 `Drop.` 均为 `Dropout` 的缩写。2026 年 11 月 30 日版图集提供稿件所用的 SVG、PNG 预览、单页 PDF 和可编辑的 Visio 图源。 [论文图 1–11](docs/manuscript_figures.zh-CN.md)
+## 路径与证据消融
 
-完整模型结合来源感知的证据聚合、True/False/Both/Unknown 四值事实表示、查询条件化图层和有界路径编码，并使用冻结的化学结构与疾病名称向量作为节点特征。事实逻辑可用时，四种直接逻辑变换采用等权平均；学习得到的事实质量进入边上下文。[模型公式与消融定义](docs/model.md)
+在 R0F2 和 R0F3 各两次初始化的开发集重训中，关闭路径融合后四次 Support AP 均降低，整体差值为 +0.78 个百分点。保留来源编码与动态四分量的对应差值为 +0.54 和 +0.34。去掉显式证据词元后 AP 略高。四项 Contra 区间均包含零。
+
+![图 4　开发查询覆盖率及固定权重下的路径干预](docs/figures/paper/Figure4-zh.svg)
+
+在五折开发面板上固定模型与候选，仅在推理时关闭路径融合，Support AP 从 0.8733 降到 0.8692。路径权重有助于选择待检查路径，删去路径后需重新计算分数才能量化其影响。[路径干预与覆盖率](experiments/paper/README.zh-CN.md#components-and-paths)
+
+<a id="cold-disease-results"></a>
+
+## 疾病及其他实体留出结果
+
+疾病留出时，训练和推理均移除关联边，保留静态特征。EviHGT 与固定第 300 个 epoch 的分任务 HGTDR 相比，Support AP 在 196 个疾病上为 0.5703 对 0.5129，差值 +5.74 [2.05, 9.60] 个百分点。Contra 在 45 个疾病上为 0.6690 对 0.7255，差值 −5.64 [−14.96, 3.61] 个百分点。按开发集选模得到的 +4.70 和 −3.88 属于补充表 S8 的另一种比较。
+
+四种实体留出均无可用路径。留出药物时，PairMLP-D1 两项 AP 均更高。2020–2023 年首次获批队列使用同一图与特征快照。剔除贡献 56 个 Contra 正例的药物后，可评疾病从 79 个降为 32 个，EviHGT 相对 PairMLP-D1 的差值从 +23.81 变为 −3.15 个百分点。[表 5 与逐药剔除分析](experiments/paper/README.zh-CN.md#entity-holdouts-and-first-approval-cohort)
 
 <a id="development-results"></a>
 
-## 已记录的开发集结果
+## 内层开发集结果（补充表 S1）
 
 下表来自原研究运行，汇总重复 R0 的五个内部开发折。指标先在每个疾病的可评估折内取平均，再对 1,697 个 support 疾病或 314 个 contra 疾病取平均。HGTDR-adapted 与 HGTDR-adapted-contra 是分别依据各自开发面板选择的单输出模型；EviHGT 在固定三个周期的终点由同一个模型给出两个输出。
 
-与论文一致，**粗体**表示该指标列的最优值，<ins><em>斜体下划线</em></ins>标记 EviHGT 数值。
+**粗体**表示该指标列的最优值，<ins><em>斜体下划线</em></ins>标记 EviHGT 数值。
 
 | Method | Support AUC | Support AP | Support NDCG@10 | Contra AUC | Contra AP | Contra NDCG@10 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -289,23 +325,8 @@ python main.py --offline
 | TxGNN-adapted | 0.813216 | 0.778118 | 0.848928 | 0.876748 | 0.837941 | 0.884425 |
 | Popularity | 0.828239 | 0.789221 | 0.864763 | 0.932036 | 0.893040 | 0.934880 |
 
-在输入与预算匹配的比较中，EviHGT 的 support AP 相比 HGT-D1 提高 3.81 个百分点，相比 PairMLP-D1 提高 5.02 个百分点，同时由一个模型输出 support 和 contra 排名。这些差异对应相同条件下完整 EviHGT 模型的表现。[实验图与评估协议](docs/experiments.md)
+在这些内层开发面板上，EviHGT 的 Support AP 相比 HGT-D1 和 PairMLP-D1 分别提高 3.81 和 5.02 个百分点。逐折留出时，对应差值为 3.21 和 5.65 个百分点。[实验图与评估协议](docs/experiments.md)
 
-<a id="cold-disease-results"></a>
+![补充图 S5　开发集逐疾病 AP 差值](docs/figures/paper/FigureS5-zh.svg)
 
-![图 8　治疗支持与禁忌证的逐疾病 AP 差值](docs/figures/manuscript/figure08-zh.svg)
-
-图 8 按疾病比较 AP。在 314 个可评估禁忌证疾病中，EviHGT 的 AP 在 50 个疾病上高于 HGTDR-adapted-contra，99 个持平，165 个更低。[图 8 可编辑 Visio 源图](docs/figures/manuscript/figure08-zh.vsdx)
-
-## 冷启动疾病结果
-
-在严格疾病留出测试中，EviHGT 的三项治疗支持排序指标均高于 HGTDR-adapted，其中 **AP 提高 4.70 个百分点，NDCG@10 提高 4.64 个百分点**。评估图移除了与留出疾病相连的全部事实，两种方法使用相同测试候选；以下指标为 196 个可评估疾病的宏平均。
-
-| 方法 | ROC-AUC ↑ | AP ↑ | NDCG@10 ↑ |
-| --- | ---: | ---: | ---: |
-| EviHGT | <ins><em><strong>0.8705</strong></em></ins> | <ins><em><strong>0.5703</strong></em></ins> | <ins><em><strong>0.6489</strong></em></ins> |
-| HGTDR-adapted | 0.8503 | 0.5233 | 0.6025 |
-| EviHGT 提升（百分点） | **+2.02** | **+4.70** | **+4.64** |
-| 提升的 95% 配对区间（百分点） | [0.03, 4.00] | [1.27, 8.24] | [1.15, 8.25] |
-
-95% 区间来自 10,000 次逐疾病配对 bootstrap，描述本次划分与已训练模型下的疾病间差异。 [完整双通道结果与比较设置](docs/experiments.md#cold-disease-comparison) · [最终结果数据](experiments/cold_start/hgtdr/results.json)
+在 314 个 Contra 疾病中，EviHGT 的 AP 在 50 个疾病上高于按开发集选模的 HGTDR-adapted-contra，99 个持平，165 个更低。[补充图 S5 的 Visio 文件](docs/figures/paper/FigureS5-zh.vsdx)

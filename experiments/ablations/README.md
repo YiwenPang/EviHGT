@@ -2,6 +2,8 @@
 
 [中文指南](README.zh-CN.md)
 
+The default jobs on this page correspond to the earlier comparisons in Supplementary Table S7. [Table 2](../paper/#components-and-paths) uses R0F2 and R0F3, each with two seeds. Its separate provenance and evidence-token interventions differ from `CONTENT_ZERO`, which suppresses both together.
+
 The main entry point runs the paired loss and evidence experiments. This directory also records the earlier six-variant holdout study, which used its own models, data splits, and checkpoint rule.
 
 ## Run from the four source files

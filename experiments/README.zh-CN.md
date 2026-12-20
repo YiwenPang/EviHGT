@@ -4,6 +4,8 @@
 
 [English](README.md)
 
+[论文结果与复核](paper/README.zh-CN.md)涵盖逐折留出、配对消融、实体留出和敏感性分析。在仓库根目录使用 Python 3.11 或更新版本运行 `python experiments/paper/verify.py` 即可检查汇总记录。下方可移植命令沿用原实验的开发面板、默认消融单元和检查点选择规则。
+
 <a id="run-from-the-source-databases"></a>
 
 ## 从原始数据库运行
@@ -85,7 +87,7 @@ python experiments/run_checks.py
 
 [单折先导实验](pilot/README.zh-CN.md) 记录早期使用共同候选的治疗支持对比。[学习率实验](tuning/README.zh-CN.md) 记录 FULL 完成的五种学习率设置，以及如何依据验证目标选择学习率。
 
-[实验图与结果](../docs/experiments.md) · [论文中英双语图](../docs/manuscript_figures.md) · [可移植训练与评估](../docs/reproducibility.md)
+[实验图与结果](../docs/experiments.md) · [论文中英双语图](../docs/manuscript_figures.zh-CN.md) · [可移植训练与评估](../docs/reproducibility.md)
 
 <a id="restore-the-archived-source-layout"></a>
 

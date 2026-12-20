@@ -17,6 +17,7 @@ Which workflow are you using?
 - [ ] Raw preparation (`main.py --mode prepare` or automatic preparation before training)
 - [ ] Prepared input import or research export (`prepare_data.py` or `export_data.py`)
 - [ ] Corpus validation, training or checkpoint evaluation (`main.py` or `ablation.py`)
+- [ ] Paper aggregates (`experiments/paper/verify.py`)
 - [ ] Interpretation or reproduction of a published result
 
 Include the commit, operating system, Python version, exact command and a short error or log excerpt. Add the relevant details below:
@@ -24,7 +25,7 @@ Include the commit, operating system, Python version, exact command and a short 
 - For raw inputs: dataset release, extracted filenames, and the result of `check_data.py` if run. Remove private directory names from its output.
 - For preparation: the last stage, online/offline mode, preprocessing package versions, `cell`, `feature_device`, `feature_batch_size`, and relevant messages from `outputs/preparation/<attempt-id>/`. State whether the final manifest already existed and whether the code, inputs or environment changed since the previous attempt.
 - For prepared inputs: the preparation route, manifest schema, and corpus or schedule identity if available. State whether `main.py --mode validate` passed.
-- For model results: variant, split, checkpoint or update, support/contra channel, and candidate counts.
+- For model results, identify the table or figure, variant, split, checkpoint or update, Support/Contra channel and candidate counts. Specify whether the result uses within-fold holdouts, inner development candidates or an entity holdout.
 
 The [data guide](https://github.com/YiwenPang/EviHGT/blob/main/docs/data.md) lists source versions, filenames, installation requirements and recovery steps. `check_data.py` checks placement. `main.py` prepares missing R0F1 inputs and trains; `--mode prepare` prepares and validates without training. The [public checks](https://github.com/YiwenPang/EviHGT#try-the-public-checks) run without research datasets.
 

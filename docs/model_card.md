@@ -11,7 +11,7 @@ EviHGT ranks canonical drug-disease pairs using a biomedical knowledge graph, ev
 | Support | Verified `INDICATION` pairs admitted by the upstream inclusion policy | Relative support for an indication-related association. |
 | Contra | Verified `CONTRAINDICATION` pairs | Relative evidence for a contraindication-related association. |
 
-Use EviHGT to study association ranking, inspect the edges and paths used in scoring, and test model components. Each clinical head learns from its own recorded positive relations and unlabeled candidates. A pair can have both kinds of positive relation; a missing relation remains unobserved. The scores have no prospective clinical validation and are unsuitable for patient-level predictions, dosing or treatment decisions.
+Use EviHGT to study association ranking, inspect the edges and paths used in scoring, and test model components. Each clinical head learns from its own recorded positive relations and unlabeled candidates. The study supervision table records one clinical relation per observed pair. Support includes direct DrugCentral indications or indications reaching at least phase II, including investigational uses. Off-label and other observed clinical relations are excluded from U sampling. The scores have no prospective clinical validation and are unsuitable for patient-level predictions, dosing or treatment decisions.
 
 ## Inputs and implementation scope
 
@@ -37,7 +37,7 @@ For separately learned support strength `s` and counter strength `c`, the availa
 
 `T/F/B/U` are latent masses learned from evidence; `c` is the refutation strength denoted by `r` in the manuscript. Each strength scorer uses its own pooled evidence and observation flag. Even an empty polarity pool can yield a latent strength through the learned bias, so separate flags identify whether support or counter evidence was observed. For `NA`, all four stored masses are zero and the availability mask is false. An available fact can have a high `U` mass when both learned strengths are weak.
 
-In this input implementation, direct two-channel fact logic is available for verified ANA-to-GEN `EXPRESSION_PRESENT`/`EXPRESSION_ABSENT` relations. These relation names retain separate canonical facts, while their polarity refers to the same expression proposition. This fact-level refutation has a different target from the clinical contra head, whose positives are recorded contraindications. Other relation families supply context and messages through the `NA` transform. See [source semantics and labeling](data.md#source-map-and-manifest).
+In this input implementation, direct two-channel fact logic is available for verified ANA-to-GEN `EXPRESSION_PRESENT`/`EXPRESSION_ABSENT` relations. These relation names retain separate canonical facts, while their polarity refers to the same expression proposition. This fact-level refutation has a different target from the clinical contra head, whose positives are recorded contraindications. No anatomy–gene pair in the study graph had both expression relations. An observed conflict cannot be inferred from a nonzero Both component. Other relation families supply context and messages through the `NA` transform. See [source semantics and labeling](data.md#source-map-and-manifest).
 
 The two query prediction heads also produce T/F/B/U values using the same product formulas after sigmoid transformation. These masses aggregate the two query scores. They sum to one and are uncalibrated. See [the fact-logic implementation](../src/evi_hgt/models/four_valued_logic.py) and [prediction outputs](../src/evi_hgt/training/prediction.py).
 
@@ -51,7 +51,7 @@ U denotes unlabeled candidate pairs. The loss trains relative ordering: adding t
 
 ## Evaluation interpretation
 
-The local workflow evaluates only the supplied development panels. Support compares verified indication P with validation U. Contra compares verified contraindication P with that same validation U pool. Both use the corresponding independent head.
+The default single-fold workflow evaluates the supplied development panels. The [paper results](../experiments/paper/) use separate within-fold holdouts for Table 1, development comparisons for Table 2 and entity holdouts for Table 5. Support compares verified indication P with validation U. Contra compares verified contraindication P with that same validation U pool. Both use the corresponding independent head.
 
 ROC-AUC, AP, trapezoid AUPR and top-K metrics quantify separation of observed positives from U in a fixed candidate panel. Their interpretation depends on candidate selection and the positive associations that remain unlabeled.
 
@@ -59,7 +59,7 @@ Metrics are computed by disease and macro-averaged over diseases with both P and
 
 Candidate composition also sets the per-panel Precision@K ceiling: placing every P before U gives `min(P, effective_k) / effective_k`. A panel with fewer than K positives cannot fill the top K with P; when the total candidate count is below K, the denominator is the actual candidate count. Aggregate this ceiling in the same way as the reported precision.
 
-See [recorded ablations](experiments.md#historical-two-cell-ablations) for the two-cell comparison.
+See [the paired ablations and path interventions](../experiments/paper/#components-and-paths) for Table 2 and [recorded ablations](experiments.md#historical-two-cell-ablations) for the two-cell comparison.
 
 ## Leakage and provenance boundaries
 

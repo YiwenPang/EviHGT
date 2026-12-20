@@ -1,10 +1,30 @@
 # EviHGT
 
-[中文指南](README.zh-CN.md) · [Installation](#installation) · [Run the full model](#run-the-full-model) · [Run the paper experiments](#run-the-paper-experiments) · [View the results](#view-the-results) · [Development results](#development-results) · [Cold-disease results](#cold-disease-results)
+[中文指南](README.zh-CN.md) · [Held-out results](#held-out-results) · [Figures](docs/manuscript_figures.md) · [Installation](#installation) · [Run the full model](#run-the-full-model) · [Run the paper experiments](#run-the-paper-experiments) · [View the results](#view-the-results) · [Development results](#development-results) · [Cold-disease results](#cold-disease-results)
 
-EviHGT is an evidence-aware heterogeneous graph Transformer for drug–disease association ranking. Given a drug–disease query, it builds a subgraph from OptimusKG and structured DrugBank records, encodes the evidence and its provenance, and scores treatment support and contraindication-related associations in separate heads.
+EviHGT is an evidence-aware heterogeneous graph Transformer for drug repurposing. For a given disease, it ranks drugs separately for therapeutic support (Support) and recorded contraindications (Contra). Support covers indications citing DrugCentral directly or reaching at least phase II, including investigational uses. Graph messages and path steps retrieve properties and provenance through the same fact identifier, so selected paths can be traced to their source records.
 
-Use `main.py` to prepare the raw databases, train the FULL model for three cycles on the default R0F1 fold, evaluate both development outputs, and save drug rankings and path explanations with an HTML report. Follow the steps below from the repository root.
+<a id="held-out-results"></a>
+
+## Results on held-out pairs
+
+Each R0 fold excludes its evaluation pairs from training and inner development. Pairs may recur across folds. The sealed final set remained unused. We average over eligible folds within disease, then over 1,905 Support or 215 Contra diseases. In Table 1, Δ is EviHGT minus the comparator in average precision (AP) percentage points. The 95% intervals use 10,000 paired disease bootstrap draws with models and candidates fixed.
+
+| Method | Support AP | Δ Support [95% CI] | Contra AP | Δ Contra [95% CI] |
+| --- | ---: | ---: | ---: | ---: |
+| EviHGT | 0.8395 | — | 0.8796 | — |
+| HGT-D1 | 0.8074 | +3.21 [2.49, 3.94] | 0.8633 | +1.62 [−0.68, 3.99] |
+| PairMLP-D1 | 0.7830 | +5.65 [4.87, 6.44] | 0.8511 | +2.85 [0.15, 5.49] |
+| HGTDR (per task) | **0.8734** | −3.39 [−4.20, −2.61] | **0.9185** | −3.90 [−6.07, −1.72] |
+| Popularity | 0.7526 | +8.69 [7.83, 9.52] | 0.8962 | −1.66 [−4.36, 1.09] |
+
+EviHGT, HGT-D1 and PairMLP-D1 share inputs, sampling, loss and update counts. EviHGT gained **3.21 and 5.65 Support AP points** over these two matched controls. The Contra interval against HGT-D1 included zero. All methods used scheduled endpoints. Task-specific HGTDR models used a different objective and update budget and achieved the highest AP on both tasks.
+
+![Figure 3. Held-out AP differences and paired intervals across candidate restrictions](docs/figures/paper/Figure3-en.svg)
+
+[Protocol and ablations](experiments/paper/) · [Metrics by panel](experiments/paper/rankings.csv) · [Paired intervals](experiments/paper/paired_AP.csv)
+
+Run the commands below from the repository root. By default, `main.py` prepares the raw databases, trains FULL for three cycles on one fold (R0F1), evaluates both development outputs and exports rankings, path explanations and an HTML report.
 
 ## Installation
 
@@ -93,8 +113,10 @@ The smoke command above checks the main workflow. For the complete software test
 
 ```sh
 python -m pip install -r requirements-dev.txt
-python -m pytest tests -q --basetemp outputs/pytest
+python -m pytest tests -q
 ```
+
+The resource cache test creates a hard link. Use a temporary directory on a filesystem that supports hard links, such as NTFS on Windows. If the checkout is on exFAT, keep the default system temporary directory on NTFS.
 
 [CI workflow](.github/workflows/tests.yml) · [Python API](docs/python_api.md) · [Model card](docs/model_card.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.md)
 
@@ -165,6 +187,8 @@ The **10h 35m 12s** reference covers one historical R0F1 FULL run. A multi-fold 
 The R2 interval runs from the first fold's training-log creation to the final fold's completion receipt. The 12-fold interval runs from worker startup to the last completion receipt, including initialization and gaps between folds. Both include development evaluation and finalization. These 12 folds were newly trained; three other folds, including R0F1, reused earlier results and are outside this interval. These are historical FULL timings; the complete wall time of the current `--experiment comparisons` and `--experiment all` workflows has not yet been measured. [Timing definitions and source checksums](docs/resource_reference.json)
 
 ## Run the paper experiments
+
+The public `comparisons` suite scores the inner development panels in Supplementary Table S1. The default `ablations` jobs use the earlier units in S7. The `cold` suite selects HGTDR on development data. See [paper results and checks](experiments/paper/) for the evaluation panels and additional training in Tables 1, 2 and 5. Run `python experiments/paper/verify.py` to check the aggregate records offline.
 
 Use the same four source files from the download section. Each command prepares its graphs and evaluation candidates, runs the selected jobs, and writes an experiment report. The `requirements-preprocess.txt` installation includes `filelock` for experiment runs.
 
@@ -240,23 +264,35 @@ Offline preparation requires the exact pinned Open Targets and encoder files; it
 
 ## Architecture
 
-![EviHGT architecture showing the shared fused representation feeding both prediction heads](docs/figures/manuscript/figure01-en.svg)
+![Figure 1. Graph messages and the path branch feed a shared representation for both heads](docs/figures/paper/Figure1-en.svg)
 
-[Figure 1 (SVG)](docs/figures/manuscript/figure01-en.svg) · [Figure 1 (PDF)](docs/figures/manuscript/figure01-en.pdf) · [Figure 2 (SVG)](docs/figures/manuscript/figure02-en.svg) · [Figure 2 (PDF)](docs/figures/manuscript/figure02-en.pdf) · [Editable Visio for Figures 1 and 2](docs/figures/manuscript/architecture-en.vsdx)
+![Figure 2. Evidence attention, graph Transformer and path Transformer](docs/figures/paper/Figure2-en.svg)
 
-![Figure 2. Evidence attention, graph Transformer and path Transformer](docs/figures/manuscript/figure02-en.svg)
+For applicable anatomy–gene expression facts, each source-value transform receives weight 0.25. The learned components enter attention and messages through the shared edge context. Observation flags identify recorded evidence. No anatomy–gene pair had observations of both polarities. Both is the product of two learned strengths. Each task ranks by its own raw logit. [Model equations](docs/model.md) · [Figures 1–5 and S1–S7 with Visio sources](docs/manuscript_figures.md)
 
-Figure 2 shows the attention and path layers. In both language editions, `Drop.` abbreviates `Dropout`. The 30 November 2026 figure set includes the manuscript SVGs, PNG previews, single-page PDFs and editable Visio diagrams. [Manuscript Figures 1–11](docs/manuscript_figures.md)
+## Path and evidence ablations
 
-The full model combines provenance-aware evidence pooling, four-valued fact representations (True, False, Both and Unknown), query-conditioned graph layers, and bounded path encoding. It can use frozen chemical and disease-name embeddings as node features. When fact logic is available, the four direct logic transforms are averaged with equal weights. Learned fact masses enter the edge context. [Model equations and ablations](docs/model.md)
+Paired development runs with two initializations each on R0F2 and R0F3 showed lower Support AP after removing path fusion in all four comparisons. The overall difference was +0.78 points. The corresponding differences for retaining provenance and dynamic components were +0.54 and +0.34. Removing explicit evidence-token embeddings gave slightly higher AP. All four Contra intervals included zero.
+
+![Figure 4. Development query coverage and fixed-model path interventions](docs/figures/paper/Figure4-en.svg)
+
+Holding models and candidates fixed on five development folds, bypassing path fusion at inference lowered Support AP from 0.8733 to 0.8692. Path weights help identify paths for inspection. Recomputing a score after deletion measures the impact on that prediction. [Path interventions and coverage](experiments/paper/README.md#components-and-paths)
+
+<a id="cold-disease-results"></a>
+
+## Disease and other entity holdouts
+
+Holding out diseases removes their incident edges in training and inference while retaining static features. Against task-specific HGTDR at epoch 300, EviHGT achieved 0.5703 vs. 0.5129 Support AP across 196 diseases, a difference of +5.74 [2.05, 9.60] points. Contra AP was 0.6690 vs. 0.7255 across 45 diseases, a difference of −5.64 [−14.96, 3.61] points. The alternative development-selected rule in Supplementary Table S8 gives +4.70 and −3.88 points.
+
+All four entity holdouts returned zero paths. PairMLP-D1 led both tasks on held-out drugs. The 2020–2023 first-approval cohort uses a single graph and feature snapshot. Removing the drug contributing 56 Contra positives left 32 of 79 diseases evaluable and shifted the EviHGT gap against PairMLP-D1 from +23.81 to −3.15 points. [Table 5 and leave-one-drug-out analysis](experiments/paper/README.md#entity-holdouts-and-first-approval-cohort)
 
 <a id="development-results"></a>
 
-## Recorded development results
+## Inner development results (Supplementary Table S1)
 
 The table summarizes five inner development folds of repeat R0 from the original research runs. Metrics are averaged over eligible folds within each disease, then over 1,697 support diseases or 314 contraindication diseases. HGTDR-adapted and HGTDR-adapted-contra are separate single-output models selected on their respective development panels. EviHGT reports both outputs from one model at the fixed three-cycle endpoint.
 
-As in the manuscript, **bold** marks the best value in each metric column; <ins><em>italic underlining</em></ins> identifies EviHGT values.
+**Bold** marks the best value in each metric column. <ins><em>Italic underlining</em></ins> identifies EviHGT values.
 
 | Method | Support AUC | Support AP | Support NDCG@10 | Contra AUC | Contra AP | Contra NDCG@10 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -268,21 +304,8 @@ As in the manuscript, **bold** marks the best value in each metric column; <ins>
 | TxGNN-adapted | 0.813216 | 0.778118 | 0.848928 | 0.876748 | 0.837941 | 0.884425 |
 | Popularity | 0.828239 | 0.789221 | 0.864763 | 0.932036 | 0.893040 | 0.934880 |
 
-In the input- and budget-matched comparison, EviHGT raises support AP by 3.81 percentage points over HGT-D1 and 5.02 over PairMLP-D1, while producing support and contraindication rankings from one model. These differences measure the full EviHGT model under matched conditions. [Experiment figures and evaluation protocol](docs/experiments.md)
+On these inner panels, EviHGT exceeded HGT-D1 by 3.81 Support AP points and PairMLP-D1 by 5.02. The corresponding gains on within-fold holdouts were 3.21 and 5.65 points. [Experiment figures and evaluation protocol](docs/experiments.md)
 
-![Figure 8. Per-disease AP differences for treatment support and contraindication](docs/figures/manuscript/figure08-en.svg)
+![Supplementary Figure S5. Within-disease AP differences on the development panels](docs/figures/paper/FigureS5-en.svg)
 
-Figure 8 compares AP within each disease. Against HGTDR-adapted-contra, EviHGT had higher AP for 50 of the 314 contraindication diseases, tied for 99 and had lower AP for 165. [Editable Figure 8](docs/figures/manuscript/figure08-en.vsdx)
-
-## Cold-disease results
-
-On the strict disease-holdout test, EviHGT outperforms HGTDR-adapted on all three reported treatment-support ranking metrics, with **AP increasing by 4.70 percentage points and NDCG@10 by 4.64 points**. The evaluation graph excludes all facts incident to held-out diseases, and both methods rank the same test candidates. Scores are macro-averaged over 196 evaluable diseases.
-
-| Method | ROC-AUC ↑ | AP ↑ | NDCG@10 ↑ |
-| --- | ---: | ---: | ---: |
-| EviHGT | <ins><em><strong>0.8705</strong></em></ins> | <ins><em><strong>0.5703</strong></em></ins> | <ins><em><strong>0.6489</strong></em></ins> |
-| HGTDR-adapted | 0.8503 | 0.5233 | 0.6025 |
-| EviHGT gain (percentage points) | **+2.02** | **+4.70** | **+4.64** |
-| 95% paired interval for gain (points) | [0.03, 4.00] | [1.27, 8.24] | [1.15, 8.25] |
-
-The 95% intervals use 10,000 paired disease bootstrap draws and describe variation across diseases conditional on this split and these fitted models. [Full support/contra results and comparison settings](docs/experiments.md#cold-disease-comparison) · [Final result data](experiments/cold_start/hgtdr/results.json)
+Against development-selected HGTDR-adapted-contra, EviHGT had higher AP for 50 of the 314 Contra diseases, tied for 99 and had lower AP for 165. [Visio for Supplementary Figure S5](docs/figures/paper/FigureS5-en.vsdx)

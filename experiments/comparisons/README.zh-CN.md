@@ -4,6 +4,8 @@
 
 [English](README.md)
 
+[表 1 的固定终点评估](../paper/README.zh-CN.md)对每折留出的候选评分。本页命令使用补充表 S1 的内层开发面板，包括 TxGNN 和按开发集选模的 HGTDR。
+
 <a id="run-the-r0-comparison-from-the-four-source-files"></a>
 
 ## 从四个原始文件运行 R0 对比实验
@@ -65,7 +67,7 @@ HGT-D1 和 PairMLP-D1 需要匹配对照的依赖。HGTDR 方法还需要原生 
 3. 调度器读取对应的运行清单，每次启动一个方法在一折上的任务。原生训练进程将选定权重与训练结束时的恢复状态分开保存。HGTDR 复用的 R0F0 使用留存的第 222 个 epoch 权重评分。 [训练入口](scripts/ranking_comparison/runtime.py) · [调度器](src/evi_hgt_ranking_comparison/runtime.py) · [原生检查点处理](src/evi_hgt_ranking_comparison/native_checkpoint.py) · [复用权重](src/evi_hgt_ranking_comparison/reuse.py)
 4. 评分基于开发候选集，并核验候选与检查点身份。ROC-AUC 和 AP 将得分完全相同的候选归为一组。Top-K 指标按规范药物 ID 打破同分，并将 K 限定在可用候选数以内。每个可评估疾病至少含一个 P 和一个 U。R0 表先对每个疾病的可评估折取均值，再对疾病等权取均值。 [开发集评分](src/evi_hgt_ranking_comparison/runtime_evaluation.py) · [指标定义](src/evi_hgt_ranking_comparison/metrics.py) · [R0 表计算](summarize_r0.py)
 
-按这一汇总口径，FULL、匹配 HGT 和 HGTDR-adapted 的治疗支持 AP 分别为 0.873292、0.835220 和 0.901453。在原始六方法对比中，HGT-D1 的禁忌证 AP 最高（0.897898），Popularity 的禁忌证 ROC-AUC（0.932036）和 NDCG@10（0.934880）最高。若改用各折等权平均，Popularity 在这组方法中排名禁忌证 AP 第一。主结果表还收录了后来训练的 HGTDR-adapted-contra，其禁忌证 AP 为 0.942237。这些指标衡量的是已记录正例与抽样未标注候选的排序表现。引用结果时应注明检查点选择和汇总规则。 [主结果表](../../README.zh-CN.md#development-results) · [实验图与结果](../../docs/experiments.md)
+按这一汇总口径，FULL、匹配 HGT 和 HGTDR-adapted 的治疗支持 AP 分别为 0.873292、0.835220 和 0.901453。在原始六方法对比中，HGT-D1 的禁忌证 AP 最高（0.897898），Popularity 的禁忌证 ROC-AUC（0.932036）和 NDCG@10（0.934880）最高。若改用各折等权平均，Popularity 在这组方法中排名禁忌证 AP 第一。开发集结果表还收录了后来训练的 HGTDR-adapted-contra，其禁忌证 AP 为 0.942237。这些指标衡量的是已记录正例与抽样未标注候选的排序表现。引用结果时应注明检查点选择和汇总规则。 [开发集结果表](../../README.zh-CN.md#development-results) · [实验图与结果](../../docs/experiments.md)
 
 <a id="source-identity-and-running-the-checks"></a>
 

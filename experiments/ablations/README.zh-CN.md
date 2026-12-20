@@ -4,6 +4,8 @@
 
 [English](README.md)
 
+本页默认任务对应补充表 S7 的早期对照。[表 2](../paper/README.zh-CN.md#components-and-paths)采用 R0F2 和 R0F3 各两种初始化，分别干预来源编码和证据词元。`CONTENT_ZERO` 同时去掉两者。
+
 项目主入口可运行损失与证据干预的配对实验。本目录也收录了早期的六变体留出实验。该实验采用了当时的模型、数据划分与检查点选择规则。
 
 <a id="run-from-the-four-source-files"></a>

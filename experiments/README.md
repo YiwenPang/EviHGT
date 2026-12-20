@@ -2,6 +2,8 @@
 
 [中文指南](README.zh-CN.md)
 
+[Paper results and checks](paper/) cover the within-fold holdouts, paired ablations, entity holdouts and sensitivity analyses. Run `python experiments/paper/verify.py` from the repository root with Python 3.11 or later to check the aggregate records. The portable commands below retain the development panels, default ablation runs and checkpoint rules of the original suites.
+
 ## Run from the source databases
 
 Download the four source files and run the commands from the repository root. Preparation constructs the canonical graph, splits, candidate files, features, and training plans. The first online run downloads any missing pinned Open Targets and encoder resources. [Download and placement](../docs/data.md#download-and-place-the-source-databases) · [Main installation](../README.md#installation)

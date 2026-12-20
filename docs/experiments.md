@@ -1,14 +1,26 @@
 # Recorded experiments
 
-The [experiment source index](../experiments/) links each study to its implementation and the audit records for the common development panels.
+[Paper results and evaluation protocol](../experiments/paper/) · [中文结果与评估协议](../experiments/paper/README.zh-CN.md) · [Figures 1–5 and S1–S7](manuscript_figures.md) · [Experiment code](../experiments/)
 
-The [manuscript figure index](manuscript_figures.md) follows paper Figures 1–11 and provides both language versions. The analysis figures on this page retain their original filenames and also cover studies outside the current manuscript figures.
+## Within-fold holdouts
 
-The development figures summarize runs from the original research implementation. The historical sections cover an earlier holdout evaluation and its validation studies. The repository includes aggregate statistics. Datasets, pair-level predictions and checkpoints remain local.
+Table 1 uses the last scheduled checkpoint of each model. The five R0 folds exclude scored pairs from each corresponding fit and its development panel. AP is averaged across eligible folds within disease, then across 1,905 Support or 215 Contra diseases. Differences are EviHGT minus each comparator in AP percentage points with 95% paired disease bootstrap intervals.
 
-The main comparison measures ranking of observed positives against unlabeled candidates on development panels from five overlapping folds of repeat R0.
+| Method | Support AP | Δ Support [95% CI] | Contra AP | Δ Contra [95% CI] |
+| --- | ---: | ---: | ---: | ---: |
+| EviHGT | 0.8395 | — | 0.8796 | — |
+| HGT-D1 | 0.8074 | +3.21 [2.49, 3.94] | 0.8633 | +1.62 [−0.68, 3.99] |
+| PairMLP-D1 | 0.7830 | +5.65 [4.87, 6.44] | 0.8511 | +2.85 [0.15, 5.49] |
+| HGTDR (per task) | **0.8734** | −3.39 [−4.20, −2.61] | **0.9185** | −3.90 [−6.07, −1.72] |
+| Popularity | 0.7526 | +8.69 [7.83, 9.52] | 0.8962 | −1.66 [−4.36, 1.09] |
 
-The [HGTDR-adapted-contra implementation](../experiments/hgtdr_contra/) trains a separate model on recorded contraindications. The main comparison includes that model on the same contra candidates as the other methods. The paired AP difference plot also includes this model. The ROC/PR and candidate-size plots retain the original method set.
+![Figure 3. Sensitivity of held-out AP differences](figures/paper/Figure3-en.svg)
+
+[Candidate restrictions and repeated positives](../experiments/paper/README.md#candidate-composition-and-recurring-positives) · [Paired retraining and path interventions](../experiments/paper/README.md#components-and-paths) · [Entity holdouts](../experiments/paper/README.md#entity-holdouts-and-first-approval-cohort)
+
+## Development and historical analyses
+
+The gallery below uses independent analysis filenames. The inner development comparison corresponds to Supplementary Table S1. It includes [HGTDR-adapted-contra](../experiments/hgtdr_contra/), a separate model fitted on recorded contraindications. The paired AP plot includes this model. The ROC/PR and candidate-size plots retain the original comparison group. Per-pair scores, checkpoints and datasets remain local.
 
 ## Implemented development protocol
 
@@ -30,9 +42,13 @@ EviHGT's support Precision@10 is 0.3429, against a ceiling of 0.3482 for the sam
 
 ## Cold-disease comparison
 
+Table 5 uses fixed endpoints, with HGTDR scored at epoch 300. The Support AP difference is +5.74 [2.05, 9.60] points (0.5703 vs. 0.5129) and the Contra difference is −5.64 [−14.96, 3.61] points (0.6690 vs. 0.7255). [Fixed-endpoint results](../experiments/paper/README.md#entity-holdouts-and-first-approval-cohort)
+
+### Development-selected HGTDR checkpoints (Supplementary Table S8)
+
 All graph facts incident to held-out diseases are removed. Both models use the same frozen drug and disease features, split and test candidates. EviHGT also uses its static side information. Each HGTDR variant trains for 300 epochs and selects a checkpoint on the disjoint development panel. EviHGT uses its fixed three-cycle endpoint. Metrics are averaged over diseases with both recorded positives and unlabeled candidates.
 
-**Bold** marks the best value for each task and metric; <ins><em>italic underlining</em></ins> identifies EviHGT values, following the manuscript.
+**Bold** marks the best value for each task and metric; <ins><em>italic underlining</em></ins> identifies EviHGT values.
 
 | Task | Evaluable diseases | Method | ROC-AUC | AP | NDCG@10 |
 | --- | ---: | --- | ---: | ---: | ---: |
@@ -53,7 +69,7 @@ The curves average within each disease across eligible folds, then across diseas
 
 ## Fold profiles
 
-Each point is a disease-macro average for one R0 fold in the original comparison. HGTDR-adapted appears in the support panels. The primary comparison averages within disease before pooling across the overlapping folds.
+Each point is a disease-macro average for one R0 fold in the original comparison. HGTDR-adapted appears in the support panels. The development summary averages within disease before pooling across the overlapping folds.
 
 ![Fold profiles](figures/experiments/fig04_fold_profiles.svg)
 
@@ -89,6 +105,8 @@ Contra AP ordering depends on whether averages are computed first by disease or 
 
 ## Historical two-cell ablations
 
+These R0F1 and R1F0 results belong to Supplementary Table S7. [Table 2](../experiments/paper/README.md#components-and-paths) uses two initializations each on R0F2 and R0F3 and separates provenance and evidence-token interventions.
+
 The figure shows all eight cell/intervention/head comparisons for R0F1 and R1F0 at their fixed 3G endpoints. `CONTENT_ZERO` removes explicit evidence and provenance content outputs. `FACT_QUALITY_CONSTANT` assigns uniform masses to available facts and preserves availability masks.
 
 ![Historical two-cell ablations](figures/experiments/fig08_core_ablations.svg)
@@ -96,6 +114,8 @@ The figure shows all eight cell/intervention/head comparisons for R0F1 and R1F0 
 [SVG](figures/experiments/fig08_core_ablations.svg) · [PDF](figures/experiments/fig08_core_ablations.pdf) · [PNG](figures/experiments/fig08_core_ablations.png)
 
 ## Historical diagnostic exposure
+
+[Figure 4](figures/paper/Figure4-en.svg) measures all R0 development queries. The diagnostic panels below use a smaller sample.
 
 The two training diagnostic panels each contain 64 positive groups. Fractions count query occurrences and graph slots, including repeats. Path coverage measures the paths found by the bounded extractor.
 
@@ -149,7 +169,7 @@ Support and contra AP and NDCG@10 for panels with 2–5, 6–10, 11–32 or at l
 
 ## Contra AP aggregation across methods
 
-Disease-first and fold-first contra AP for the five methods with contra scores in the original comparison. The later HGTDR-adapted-contra model appears in the main result table and is outside this figure's method set. Coverage strata describe the 314 evaluable diseases.
+Disease-first and fold-first contra AP for the five methods with contra scores in the original comparison. The later HGTDR-adapted-contra model appears in Supplementary Table S1 and is outside this figure's method set. Coverage strata describe the 314 evaluable diseases.
 
 ![Contra AP aggregation across methods](figures/experiments/fig15_aggregation_sensitivity_all_methods.svg)
 

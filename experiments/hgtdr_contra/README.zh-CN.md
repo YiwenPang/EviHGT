@@ -4,11 +4,13 @@
 
 [English](README.md)
 
+[表 1](../paper/README.zh-CN.md)使用最后一个 epoch 对逐折留出的药病对评分，Contra AP 为 0.9185。本页按开发集选模的结果对应补充表 S1。
+
 这个适配器使用已记录的禁忌证训练单输出 HGTDR 模型。R0 每折采用原有的屏蔽图、训练禁忌证正例和抽样未标注对，并在共同的内层开发候选集上评估。损失函数将 P 和抽样 U 分别编码为 1 和 0。U 的未标注状态保持不变。
 
 训练使用 AdamW，初始学习率为 0.003，在 300 个 epoch 内进行余弦退火。每个批次的 P 和 U 数量相同。选择检查点时，先看按疾病宏平均的 ROC-AUC，再看 AP，仍同分时取较早的 epoch。R0 汇总先对每个疾病的可评估折取均值，再对疾病等权取均值。
 
-五折内层开发候选集共覆盖 314 个可评估疾病。HGTDR-adapted-contra 的 ROC-AUC 为 0.964060，AP 为 0.942237，NDCG@10 为 0.959349。 [主对比结果中的禁忌证行](../../README.zh-CN.md#development-results)
+五折内层开发候选集共覆盖 314 个可评估疾病。HGTDR-adapted-contra 的 ROC-AUC 为 0.964060，AP 为 0.942237，NDCG@10 为 0.959349。 [开发集对比中的禁忌证行](../../README.zh-CN.md#development-results)
 
 <a id="training"></a>
 

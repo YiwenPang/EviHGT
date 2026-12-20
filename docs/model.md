@@ -21,7 +21,7 @@ U = (1 - s) (1 - c)
 
 These four components sum to one for an available fact. `B` represents concurrent learned support and counter strengths; `U` represents weak strengths in both channels. Separate observation flags record whether either kind of evidence was present. Facts without both semantic channels carry a zero vector and a false availability mask (`NA`). Edge context combines the relation embedding, the all-record pool, availability-masked support/counter pools, mean provenance, available masses, and six availability/observation indicators. Graph messages and path steps retrieve this shared context by canonical fact identifier.
 
-In the supplied input implementation, fact polarity applies to verified anatomy-to-gene expression relations. `EXPRESSION_PRESENT` and `EXPRESSION_ABSENT` retain separate canonical facts because their relation names differ. Their support/refutation semantics concern the expression proposition. At the clinical ranking level, the support and contra heads instead learn from their respective indication and contraindication positives.
+In the supplied input implementation, fact polarity applies to verified anatomy-to-gene expression relations. `EXPRESSION_PRESENT` and `EXPRESSION_ABSENT` retain separate canonical facts because their relation names differ. Their polarity concerns the expression proposition. Of 8,787,955 expression facts, 6,616,463 record presence and 2,171,492 record absence. No anatomy–gene pair in the merged graph has both relations. At the clinical ranking level, the support and contra heads instead learn from their respective indication and contraindication positives.
 
 ## Graph and path computation
 
@@ -49,6 +49,8 @@ The half-softplus ranking objective depends on positive-versus-unlabeled logit d
 | `FACT_QUALITY_CONSTANT` | Use four equal fact masses where available; preserve unavailable masks and other edge-context fields. |
 
 All variants share the nominal parameter schema and initialization. A bypassed branch receives no active gradient. [Recorded development results](experiments.md#historical-two-cell-ablations) include the two-cell content and fact-quality ablations.
+
+The [paired development study](../experiments/paper/#components-and-paths) separately suppresses provenance and evidence-token embeddings. Those research interventions operate on different inputs from the joint `CONTENT_ZERO` variant. The [coverage counts](../experiments/paper/coverage.csv) show no polarity-applicable step on any of the extracted R0 development paths. The learned components can still affect the node states through graph messages.
 
 ## Implementation verification
 
