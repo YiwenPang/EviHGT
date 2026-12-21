@@ -8,7 +8,9 @@ The node representation starts with a type embedding. Available drug and disease
 
 Frozen 768-dimensional drug and disease representations enter before query encoding and graph reasoning through separate bias-free projections. These projections start at zero and are trainable. The availability mask sets the contribution of missing vectors to zero throughout training and evaluation.
 
-Evidence encoding first represents individual source records, then pools records belonging to the same canonical fact. Each record encodes numeric values and masks, Boolean values and masks, property tokens, evidence tokens, provenance tokens, and relation identity. Three independent attention pools summarize all records, verified support records, and verified counter records. The all-record pool retains context independent of polarity.
+Evidence encoding first represents individual source records, then pools records belonging to the same canonical fact. Each record encodes numeric values and masks, Boolean values and masks, property tokens, evidence tokens, provenance tokens, and relation identity. For each source mention, the provenance encoder sums the token, role and kind embeddings. It averages these sums within a record, adds the overlap-category embedding and applies layer normalization.
+
+One attention pool includes every record for a fact. Two other pools select records by their support and refutation observation flags, respectively. Each pool has its own parameters.
 
 Two separately parameterized strength functions produce support strength `s` and counter strength `c` (the refutation strength denoted by `r` in the manuscript). Each function reads its own pooled vector and observation flag. An available channel with no records can still produce a latent strength from the zero pooled vector, observation flag and learned bias. Where both channels are semantically available, the fact masses are:
 
@@ -33,7 +35,7 @@ Each bounded path step joins its final endpoint embeddings with the shared fact 
 
 A path weight gives that path's share in the pooled representation. To assess its effect on candidate ranking, remove or replace the path for the same query and compare recomputed scores and ranks. The weight itself records pooling behavior; interpreting a path as a biological mechanism requires external evidence.
 
-Separate support and contra heads map the shared representation to two logits. Each head learns the ordering of its own recorded positives and unlabeled candidates, so the two scores can vary separately. Their sigmoid outputs define predicted query T/F/B/U masses with the same product formulas above. `ranking_score` is the predicted `T` mass; channel-specific evaluation uses the corresponding head logit.
+EviHGT maps the shared representation to two logits through separate Support and Contra heads. Each head has its own hidden layer, GELU, dropout and scalar output layer. Each task ranks its own recorded positives and unlabeled candidates. We apply a sigmoid to each logit and use the two values in the product formulas above to obtain the predicted query T/F/B/U masses. `ranking_score` is the predicted `T` mass. Channel-specific evaluation uses the corresponding head logit.
 
 The half-softplus ranking objective depends on positive-versus-unlabeled logit differences. Adding the same constant to every logit from one head leaves these differences and the loss unchanged, but changes its sigmoid scores and the query masses. Clinical probability interpretation therefore requires independent calibration and validation. See the [model card](model_card.md) for output interpretation and the status of upstream pretraining exposure.
 

@@ -18,7 +18,7 @@ Each R0 fold excludes its evaluation pairs from training and inner development. 
 | HGTDR (per task) | **0.8734** | −3.39 [−4.20, −2.61] | **0.9185** | −3.90 [−6.07, −1.72] |
 | Popularity | 0.7526 | +8.69 [7.83, 9.52] | 0.8962 | −1.66 [−4.36, 1.09] |
 
-EviHGT, HGT-D1 and PairMLP-D1 share inputs, sampling, loss and update counts. EviHGT gained **3.21 and 5.65 Support AP points** over these two matched controls. The Contra interval against HGT-D1 included zero. All methods used scheduled endpoints. Task-specific HGTDR models used a different objective and update budget and achieved the highest AP on both tasks.
+EviHGT gained **3.21 and 5.65 Support AP points** over HGT-D1 and PairMLP-D1, respectively. All three models used the same endpoint features (SideInfo and frozen D1 vectors), sampling schedule, pairwise loss and number of updates. The Contra interval against HGT-D1 included zero. All methods used scheduled endpoints. Task-specific HGTDR models used a different objective and update budget and achieved the highest AP on both tasks.
 
 <img src="docs/figures/paper/Figure3-en.svg" alt="Figure 3. Held-out AP differences and paired intervals across candidate restrictions" width="100%">
 
@@ -286,7 +286,7 @@ Holding models and candidates fixed on five development folds, bypassing path fu
 
 Holding out diseases removes their incident edges in training and inference while retaining static features. Against task-specific HGTDR at epoch 300, EviHGT achieved 0.5703 vs. 0.5129 Support AP across 196 diseases, a difference of +5.74 [2.05, 9.60] points. Contra AP was 0.6690 vs. 0.7255 across 45 diseases, a difference of −5.64 [−14.96, 3.61] points. The alternative development-selected rule in Supplementary Table S8 gives +4.70 and −3.88 points.
 
-All four entity holdouts returned zero paths. PairMLP-D1 led both tasks on held-out drugs. The 2020–2023 first-approval cohort uses a single graph and feature snapshot. Removing the drug contributing 56 Contra positives left 32 of 79 diseases evaluable and shifted the EviHGT gap against PairMLP-D1 from +23.81 to −3.15 points. [Table 5 and leave-one-drug-out analysis](experiments/paper/README.md#entity-holdouts-and-first-approval-cohort)
+All four entity holdouts returned zero paths. PairMLP-D1 led both tasks on held-out drugs. The 2020–2023 first-approval cohort used one graph and feature snapshot for all 253 drugs. Of these, 12 accounted for the 95 Contra positives. Removing the drug with 56 positives left 32 of 79 diseases evaluable and shifted the Contra AP difference between EviHGT and PairMLP-D1 from +23.81 to −3.15 points. [Table 5 and leave-one-drug-out analysis](experiments/paper/README.md#entity-holdouts-and-first-approval-cohort)
 
 <a id="development-results"></a>
 

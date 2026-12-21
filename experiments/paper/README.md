@@ -8,7 +8,11 @@ Table 1 and Figure 3 use five R0 folds. The checkpoint rule was fixed before sco
 
 The five folds partition 28,968 Support positives and 55,055 U. The separate reserved Contra probes contain 1,804 positive occurrences across 1,655 distinct pairs. Pairs can enter training or development in other folds. These are internal estimates. The sealed final set remained unused. [Split counts](split_counts.csv)
 
-EviHGT, HGT-D1 and PairMLP-D1 share inputs, two heads, sampling, pairwise loss and the update budget. Three passes over the positives take 20,421 to 20,568 updates. Each task-specific HGTDR model uses the final epoch (300), sampling as many U as positives per pass and assigning U a zero target in weighted binary cross-entropy. This gives 2,700 Support or 1,200 Contra updates per fold. Scoring uses scheduled endpoints throughout, with different computational budgets across training methods. Popularity scores each drug by log(1 + n), where n counts diseases with a training positive for the drug and task.
+Each R0 fold retained 2,649,456 of the 9,734,774 disease–gene facts in the merged graph. For each retained fact, we replaced the original evidence with one record aggregating the allowed sources from Open Targets 25.06.
+
+EviHGT, HGT-D1 and PairMLP-D1 use the same endpoint features (SideInfo and frozen D1 vectors), sampling schedule and pairwise loss. Three passes over the positives take 20,421 to 20,568 updates per fold for each model. HGT-D1 uses the typed query graph. PairMLP-D1 uses only the two endpoints. Neither baseline reads fact-level evidence. In each baseline, the two tasks share a hidden layer and have separate linear outputs. In EviHGT, each prediction head has its own hidden layer.
+
+Each task-specific HGTDR model uses the final epoch (300), sampling as many U as positives per pass and assigning U a zero target in weighted binary cross-entropy. This gives 2,700 Support or 1,200 Contra updates per fold. Scoring uses scheduled endpoints throughout, with different computational budgets across training methods. Popularity scores each drug by log(1 + n), where n counts diseases with a training positive for the drug and task.
 
 We score a disease in a fold only when both a positive (P) and a U are present. AP uses the task logit and evaluates exact ties together. We average over eligible folds within disease, then weight diseases equally. Support covers 1,905 diseases with 28,792 P and 38,887 U occurrences. Contra covers 215 diseases with 1,523 P and 3,450 U occurrences. Δ is EviHGT minus the comparator in AP percentage points, calculated before rounding. The 95% intervals use the 2.5th and 97.5th percentiles of 10,000 paired disease bootstrap draws with replacement (seed 20261213). They condition on the fits, splits and candidates, exclude retraining variability and have no multiplicity adjustment.
 
@@ -22,7 +26,9 @@ We score a disease in a fold only when both a positive (P) and a U are present. 
 
 ## Candidate composition and recurring positives
 
-Each restriction in Figure 3 starts from the original candidates with the same fitted models. The UMLS screen excludes pairs where a clinical edge joins the drug to a phenotype sharing a UMLS concept with the disease. The DrugCentral subset keeps positives with that direct source and all U. Degree matching pairs P and U 1:1 within disease, fold and training drug-degree band (0, 1, 2–4, 5–9, 10–19, 20–49 or ≥50).
+Each restriction in Figure 3 starts from the original candidates with the same fitted models. The UMLS screen excludes pairs where a clinical edge joins the drug to a phenotype sharing a UMLS concept with the disease. Degree matching pairs P and U 1:1 within disease, fold and training drug-degree band (0, 1, 2–4, 5–9, 10–19, 20–49 or ≥50).
+
+The DrugCentral subset keeps all U and only Support positives that cite DrugCentral directly. These positives span 613 diseases. The AP estimates cover the 606 diseases with at least one retained positive and one U in the same fold.
 
 | Task | Subset | Diseases | EviHGT | HGT-D1 | HGTDR | Δ vs. HGT-D1 [95% CI] |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -94,7 +100,7 @@ Table 5 uses a separate fit with seed 42 for each split. Edges incident to held-
 
 On held-out diseases, fixed-endpoint HGTDR achieved 0.5129 on Support and 0.7255 on Contra. The corresponding EviHGT differences were +5.74 [2.05, 9.60] and −5.64 [−14.96, 3.61] points. Restricting positives to direct DrugCentral records left 51 diseases and Support AP of 0.5133 for EviHGT, 0.5807 for PairMLP-D1 and 0.4315 for HGTDR. Selecting HGTDR checkpoints by development performance produced +4.70 and −3.88 points under the alternative rule in Supplementary Table S8. [Development-selected results](../cold_start/hgtdr/results.json)
 
-The 2020–2023 cohort groups drugs by first approval year and uses a single graph and feature snapshot across years. This design cannot evaluate predictions at historical cutoffs. One of 12 drugs supplied 56 of the 95 Contra positives. Omitting its P and U entries left 32 of 79 diseases evaluable and shifted the gap from +23.81 to −3.15 points. Before omission, the gap was +2.64 in these 32 diseases and +38.23 in the other 47. [Leave-one-drug-out results](cohort_omissions.csv)
+The cohort included 253 drugs first approved in 2020–2023. All years used the same graph and feature snapshot. This design cannot evaluate predictions at historical cutoffs. The 95 Contra positives involved 12 drugs. We removed each of these 12 drugs in turn from P and U and recomputed AP with the original scores. Removing the drug with 56 positives left 32 of 79 diseases evaluable and shifted the gap from +23.81 to −3.15 points. Before omission, the gap was +2.64 in these 32 diseases and +38.23 in the other 47. [Leave-one-drug-out results](cohort_omissions.csv)
 
 ## Files and checks
 

@@ -18,7 +18,7 @@ R0 五折的每个评估药病对均未进入当折训练和内层开发面板�
 | HGTDR（分任务） | **0.8734** | −3.39 [−4.20, −2.61] | **0.9185** | −3.90 [−6.07, −1.72] |
 | Popularity | 0.7526 | +8.69 [7.83, 9.52] | 0.8962 | −1.66 [−4.36, 1.09] |
 
-EviHGT、HGT-D1 与 PairMLP-D1 的输入、采样、损失和更新次数一致。EviHGT 的 Support AP 比两个匹配对照分别高 **3.21 和 5.65 个百分点**。Contra 相对 HGT-D1 的差值区间包含零。各方法都用预定训练终点。分任务训练的 HGTDR 采用不同的目标和更新预算，在两项任务上 AP 均最高。
+EviHGT 的 Support AP 比 HGT-D1 和 PairMLP-D1 分别高 **3.21 和 5.65 个百分点**。三个模型使用相同的端点特征（SideInfo 和冻结的 D1 向量）、采样计划、成对损失和更新次数。Contra 相对 HGT-D1 的差值区间包含零。各方法都用预定训练终点。分任务训练的 HGTDR 采用不同的目标和更新预算，在两项任务上 AP 均最高。
 
 <img src="docs/figures/paper/Figure3-zh.svg" alt="图 3　不同候选范围下的逐折留出 AP 差值与配对区间" width="100%">
 
@@ -307,7 +307,7 @@ python main.py --offline
 
 疾病留出时，训练和推理均移除关联边，保留静态特征。EviHGT 与固定第 300 个 epoch 的分任务 HGTDR 相比，Support AP 在 196 个疾病上为 0.5703 对 0.5129，差值 +5.74 [2.05, 9.60] 个百分点。Contra 在 45 个疾病上为 0.6690 对 0.7255，差值 −5.64 [−14.96, 3.61] 个百分点。按开发集选模得到的 +4.70 和 −3.88 属于补充表 S8 的另一种比较。
 
-四种实体留出均无可用路径。留出药物时，PairMLP-D1 两项 AP 均更高。2020–2023 年首次获批队列使用同一图与特征快照。剔除贡献 56 个 Contra 正例的药物后，可评疾病从 79 个降为 32 个，EviHGT 相对 PairMLP-D1 的差值从 +23.81 变为 −3.15 个百分点。[表 5 与逐药剔除分析](experiments/paper/README.zh-CN.md#entity-holdouts-and-first-approval-cohort)
+四种实体留出均无可用路径。留出药物时，PairMLP-D1 两项 AP 均更高。2020–2023 年首次获批队列中的 253 种药物使用同一图与特征快照。95 个 Contra 正例涉及其中 12 种药物。剔除贡献 56 个正例的药物后，可评疾病从 79 种降为 32 种，EviHGT 相对 PairMLP-D1 的 Contra AP 差值从 +23.81 变为 −3.15 个百分点。[表 5 与逐药剔除分析](experiments/paper/README.zh-CN.md#entity-holdouts-and-first-approval-cohort)
 
 <a id="development-results"></a>
 
