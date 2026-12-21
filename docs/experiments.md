@@ -14,7 +14,7 @@ Table 1 uses the last scheduled checkpoint of each model. The five R0 folds excl
 | HGTDR (per task) | **0.8734** | −3.39 [−4.20, −2.61] | **0.9185** | −3.90 [−6.07, −1.72] |
 | Popularity | 0.7526 | +8.69 [7.83, 9.52] | 0.8962 | −1.66 [−4.36, 1.09] |
 
-![Figure 3. Sensitivity of held-out AP differences](figures/paper/Figure3-en.svg)
+<img src="figures/paper/Figure3-en.svg" alt="Figure 3. Sensitivity of held-out AP differences" width="100%">
 
 [Candidate restrictions and repeated positives](../experiments/paper/README.md#candidate-composition-and-recurring-positives) · [Paired retraining and path interventions](../experiments/paper/README.md#components-and-paths) · [Entity holdouts](../experiments/paper/README.md#entity-holdouts-and-first-approval-cohort)
 
@@ -26,7 +26,7 @@ The gallery below uses independent analysis filenames. The inner development com
 
 The development protocol uses pair-level splits, removes evaluation targets from graph and training inputs, and scores the support and contra channels separately.
 
-![Implemented development protocol](figures/experiments/fig01_evaluation_protocol.svg)
+<img src="figures/experiments/fig01_evaluation_protocol.svg" alt="Implemented development protocol" width="100%">
 
 [English SVG](figures/experiments/fig01_evaluation_protocol.svg) · [PDF](figures/experiments/fig01_evaluation_protocol.pdf) · [PNG](figures/experiments/fig01_evaluation_protocol.png) · [Visio](figures/experiments/fig01_evaluation_protocol.vsdx) · [Chinese SVG](figures/experiments/fig01_evaluation_protocol_zh.svg) · [Chinese PDF](figures/experiments/fig01_evaluation_protocol_zh.pdf) · [Chinese PNG](figures/experiments/fig01_evaluation_protocol_zh.png) · [Chinese Visio](figures/experiments/fig01_evaluation_protocol_zh.vsdx)
 
@@ -36,7 +36,7 @@ For R0's five inner development folds, metrics are averaged across eligible fold
 
 EviHGT's support Precision@10 is 0.3429, against a ceiling of 0.3482 for the same candidate composition. For a panel with P recorded positives and N candidates, let k = min(10, N). Placing all positives first gives a maximum precision of min(P, k) / k. The reported ceiling averages these values over evaluable folds within each disease, then weights diseases equally. Panels with fewer than k positives have a ceiling below one.
 
-![Main R0 development comparison](figures/experiments/fig02_main_comparison.svg)
+<img src="figures/experiments/fig02_main_comparison.svg" alt="Main R0 development comparison" width="100%">
 
 [SVG](figures/experiments/fig02_main_comparison.svg) · [PDF](figures/experiments/fig02_main_comparison.pdf) · [PNG](figures/experiments/fig02_main_comparison.png)
 
@@ -63,7 +63,7 @@ The treatment-support AP gain is 4.70 percentage points. The 95% paired disease 
 
 The curves average within each disease across eligible folds, then across diseases. They cover the six support methods and five contra methods in the original comparison. HGTDR-adapted contributes support curves. Popularity scores were reconstructed from training-positive counts in each channel. U denotes unlabeled candidates.
 
-![Saved-prediction ROC and PR curves](figures/experiments/fig03_development_curves.svg)
+<img src="figures/experiments/fig03_development_curves.svg" alt="Saved-prediction ROC and PR curves" width="100%">
 
 [SVG](figures/experiments/fig03_development_curves.svg) · [PDF](figures/experiments/fig03_development_curves.pdf) · [PNG](figures/experiments/fig03_development_curves.png)
 
@@ -71,7 +71,7 @@ The curves average within each disease across eligible folds, then across diseas
 
 Each point is a disease-macro average for one R0 fold in the original comparison. HGTDR-adapted appears in the support panels. The development summary averages within disease before pooling across the overlapping folds.
 
-![Fold profiles](figures/experiments/fig04_fold_profiles.svg)
+<img src="figures/experiments/fig04_fold_profiles.svg" alt="Fold profiles" width="100%">
 
 [SVG](figures/experiments/fig04_fold_profiles.svg) · [PDF](figures/experiments/fig04_fold_profiles.pdf) · [PNG](figures/experiments/fig04_fold_profiles.png)
 
@@ -83,7 +83,7 @@ The cumulative curves show the fraction of diseases whose AP difference is at or
 
 For the 314 contraindication diseases, EviHGT had higher AP than HGTDR-adapted-contra for 50 diseases, tied for 99 and had lower AP for 165. The mean paired difference was −0.0463.
 
-![Paired disease differences](figures/experiments/fig05_disease_heterogeneity.svg)
+<img src="figures/experiments/fig05_disease_heterogeneity.svg" alt="Paired disease differences" width="100%">
 
 [SVG](figures/experiments/fig05_disease_heterogeneity.svg) · [PDF](figures/experiments/fig05_disease_heterogeneity.pdf) · [PNG](figures/experiments/fig05_disease_heterogeneity.png)
 
@@ -91,7 +91,7 @@ For the 314 contraindication diseases, EviHGT had higher AP than HGTDR-adapted-c
 
 The post-hoc analysis groups disease-fold records by candidate count. A disease can enter more than one stratum across folds. Each stratum uses disease-first aggregation for all methods.
 
-![Candidate-size analysis](figures/experiments/fig06_candidate_analysis.svg)
+<img src="figures/experiments/fig06_candidate_analysis.svg" alt="Candidate-size analysis" width="100%">
 
 [SVG](figures/experiments/fig06_candidate_analysis.svg) · [PDF](figures/experiments/fig06_candidate_analysis.pdf) · [PNG](figures/experiments/fig06_candidate_analysis.png)
 
@@ -99,7 +99,7 @@ The post-hoc analysis groups disease-fold records by candidate count. A disease 
 
 Contra AP ordering depends on whether averages are computed first by disease or by fold. The figure compares both summaries and shows the number of evaluable folds per disease.
 
-![Contra aggregation sensitivity](figures/experiments/fig07_aggregation_sensitivity.svg)
+<img src="figures/experiments/fig07_aggregation_sensitivity.svg" alt="Contra aggregation sensitivity" width="100%">
 
 [SVG](figures/experiments/fig07_aggregation_sensitivity.svg) · [PDF](figures/experiments/fig07_aggregation_sensitivity.pdf) · [PNG](figures/experiments/fig07_aggregation_sensitivity.png)
 
@@ -109,7 +109,7 @@ These R0F1 and R1F0 results belong to Supplementary Table S7. [Table 2](../exper
 
 The figure shows all eight cell/intervention/head comparisons for R0F1 and R1F0 at their fixed 3G endpoints. `CONTENT_ZERO` removes explicit evidence and provenance content outputs. `FACT_QUALITY_CONSTANT` assigns uniform masses to available facts and preserves availability masks.
 
-![Historical two-cell ablations](figures/experiments/fig08_core_ablations.svg)
+<img src="figures/experiments/fig08_core_ablations.svg" alt="Historical two-cell ablations" width="100%">
 
 [SVG](figures/experiments/fig08_core_ablations.svg) · [PDF](figures/experiments/fig08_core_ablations.pdf) · [PNG](figures/experiments/fig08_core_ablations.png)
 
@@ -119,7 +119,7 @@ The figure shows all eight cell/intervention/head comparisons for R0F1 and R1F0 
 
 The two training diagnostic panels each contain 64 positive groups. Fractions count query occurrences and graph slots, including repeats. Path coverage measures the paths found by the bounded extractor.
 
-![Historical diagnostic exposure](figures/experiments/fig09_diagnostic_exposure.svg)
+<img src="figures/experiments/fig09_diagnostic_exposure.svg" alt="Historical diagnostic exposure" width="100%">
 
 [SVG](figures/experiments/fig09_diagnostic_exposure.svg) · [PDF](figures/experiments/fig09_diagnostic_exposure.pdf) · [PNG](figures/experiments/fig09_diagnostic_exposure.png)
 
@@ -127,7 +127,7 @@ The two training diagnostic panels each contain 64 positive groups. Fractions co
 
 Matched-model curves summarize all 307,881 updates in contiguous bins of at most 500 updates, split at the sampling-stage boundary. They show combined two-head loss. Native curves show support development AUC. HGTDR includes recorded F1–F4 curves; EviHGT has validation observations only for F0/F1.
 
-![Recorded optimization and selection](figures/experiments/fig10_training_dynamics.svg)
+<img src="figures/experiments/fig10_training_dynamics.svg" alt="Recorded optimization and selection" width="100%">
 
 [SVG](figures/experiments/fig10_training_dynamics.svg) · [PDF](figures/experiments/fig10_training_dynamics.pdf) · [PNG](figures/experiments/fig10_training_dynamics.png)
 
@@ -135,7 +135,7 @@ Matched-model curves summarize all 307,881 updates in contiguous bins of at most
 
 The figure separates baseline file-time windows from 12 EviHGT training and post-training windows. Timing definitions, hardware and run settings vary across methods. The [runtime reference](runtime_reference.json) records the instrumented optimizer-loop component times and the relative paths and SHA-256 checksums of the original research logs.
 
-![Recorded runtime windows](figures/experiments/fig11_runtime.svg)
+<img src="figures/experiments/fig11_runtime.svg" alt="Recorded runtime windows" width="100%">
 
 [SVG](figures/experiments/fig11_runtime.svg) · [PDF](figures/experiments/fig11_runtime.pdf) · [PNG](figures/experiments/fig11_runtime.png)
 
@@ -145,7 +145,7 @@ Rank positions of observed positives (P) and unlabeled candidates (U) for three 
 
 The three disease panels and all 16 U candidates were fixed before the literature search. The review searched drug names and aliases together with the target disease in PubMed, Europe PMC, journal articles and official trial registries through 17 November 2026. Each record was checked for agreement on the drug entity or formulation, disease and treatment outcome. The review found no direct efficacy evidence matching all three conditions for these 16 candidates, which retain their U labels.
 
-![Case rankings](figures/experiments/fig12_case_rankings.svg)
+<img src="figures/experiments/fig12_case_rankings.svg" alt="Case rankings" width="100%">
 
 [SVG](figures/experiments/fig12_case_rankings.svg) · [PNG](figures/experiments/fig12_case_rankings.png)
 
@@ -155,7 +155,7 @@ Combined two-head loss for the 15 matched method and fold runs. Windows contain 
 
 Within a sampling stage, lower loss means that the model better satisfies the training pair rankings overall. After 1G, support preferentially pairs positives with U candidates for the same disease, falling back to global sampling when needed; contra continues global pairing. The change in sampled pairs gives the second stage a new loss scale. Development AP and ranking metrics assess the resulting rankings.
 
-![Training loss by sampling stage](figures/experiments/fig13_training_loss_by_stage.svg)
+<img src="figures/experiments/fig13_training_loss_by_stage.svg" alt="Training loss by sampling stage" width="100%">
 
 [SVG](figures/experiments/fig13_training_loss_by_stage.svg) · [PNG](figures/experiments/fig13_training_loss_by_stage.png)
 
@@ -163,7 +163,7 @@ Within a sampling stage, lower loss means that the model better satisfies the tr
 
 Support and contra AP and NDCG@10 for panels with 2–5, 6–10, 11–32 or at least 33 candidates. Each count gives the number of unique diseases in that stratum. Diseases can enter multiple strata across folds.
 
-![Candidate strata and disease counts](figures/experiments/fig14_candidate_strata.svg)
+<img src="figures/experiments/fig14_candidate_strata.svg" alt="Candidate strata and disease counts" width="100%">
 
 [SVG](figures/experiments/fig14_candidate_strata.svg) · [PNG](figures/experiments/fig14_candidate_strata.png)
 
@@ -171,7 +171,7 @@ Support and contra AP and NDCG@10 for panels with 2–5, 6–10, 11–32 or at l
 
 Disease-first and fold-first contra AP for the five methods with contra scores in the original comparison. The later HGTDR-adapted-contra model appears in Supplementary Table S1 and is outside this figure's method set. Coverage strata describe the 314 evaluable diseases.
 
-![Contra AP aggregation across methods](figures/experiments/fig15_aggregation_sensitivity_all_methods.svg)
+<img src="figures/experiments/fig15_aggregation_sensitivity_all_methods.svg" alt="Contra AP aggregation across methods" width="100%">
 
 [SVG](figures/experiments/fig15_aggregation_sensitivity_all_methods.svg) · [PNG](figures/experiments/fig15_aggregation_sensitivity_all_methods.png)
 
@@ -179,7 +179,7 @@ Disease-first and fold-first contra AP for the five methods with contra scores i
 
 The 1,300 recorded support validation observations cover every HGTDR epoch in F1–F4 and every 25 TxGNN fine-tuning epochs in F0–F4. Markers identify the selected epochs. The full HGTDR F0 trajectory is unavailable.
 
-![Native model selection by fold](figures/experiments/fig16_native_selection_by_fold.svg)
+<img src="figures/experiments/fig16_native_selection_by_fold.svg" alt="Native model selection by fold" width="100%">
 
 [SVG](figures/experiments/fig16_native_selection_by_fold.svg) · [PNG](figures/experiments/fig16_native_selection_by_fold.png)
 

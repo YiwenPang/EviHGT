@@ -20,7 +20,7 @@ R0 五折的每个评估药病对均未进入当折训练和内层开发面板�
 
 EviHGT、HGT-D1 与 PairMLP-D1 的输入、采样、损失和更新次数一致。EviHGT 的 Support AP 比两个匹配对照分别高 **3.21 和 5.65 个百分点**。Contra 相对 HGT-D1 的差值区间包含零。各方法都用预定训练终点。分任务训练的 HGTDR 采用不同的目标和更新预算，在两项任务上 AP 均最高。
 
-![图 3　不同候选范围下的逐折留出 AP 差值与配对区间](docs/figures/paper/Figure3-zh.svg)
+<img src="docs/figures/paper/Figure3-zh.svg" alt="图 3　不同候选范围下的逐折留出 AP 差值与配对区间" width="100%">
 
 [完整协议与消融结果](experiments/paper/README.zh-CN.md) · [各组指标](experiments/paper/rankings.csv) · [配对区间](experiments/paper/paired_AP.csv)
 
@@ -151,7 +151,7 @@ python main.py
 
 默认命令在 R0F1 这一个折上训练 FULL：`R0` 表示第 0 次重复，`F1` 表示第 1 折，三个训练周期均属于该折。原始数据流程重建这一折的成员划分和固定采样计划。
 
-需要 CPU 训练时，添加 `--config configs/cpu.yaml`。如果特征准备也使用 CPU，请复制 `configs/raw.yaml`，设置 `feature_device: cpu`，并用 `--raw-config` 指定该文件。在 PyCharm 中选择同一解释器，将工作目录设为仓库根目录后运行 `main.py`。
+需要 CPU 训练时，添加 `--config configs/cpu.yaml`。如果数据准备也使用 CPU，请将 `configs/raw.yaml` 复制为 `configs/raw.local.yaml`，在副本中设置 `feature_device: cpu`，运行时加上 `--raw-config configs/raw.local.yaml`。Git 会忽略 `*.local.yaml` 文件，可以把本机路径写在副本里。在 PyCharm 中选择同一解释器，将工作目录设为仓库根目录后运行 `main.py`。
 
 <a id="environment-and-measured-resources"></a>
 
@@ -183,7 +183,7 @@ python main.py
 
 当前 `main.py` 在三个周期结束后分别评估，并额外导出排名、路径解释和 HTML 报告，其完整墙钟时间尚未实测。内存与显存数值是日志采样中的最大值，原记录未覆盖全流程或瞬时峰值。磁盘数值为保留文件的逻辑大小，不含系统 Python、驱动和下载暂存；运行时还需为临时文件及新增输出预留空间。当前工作流维护一个滚动更新的 `checkpoints/latest.pt`，本次完整流程的输出总量尚未实测。
 
-![历史 R0F1 单折运行的实测时间构成与磁盘文件存量](docs/assets/resource_profile_zh.svg)
+<img src="docs/assets/resource_profile_zh.svg" alt="历史 R0F1 单折运行的实测时间构成与磁盘文件存量" width="100%">
 
 [资源测量明细、范围与来源校验值](docs/resource_reference.json)
 
@@ -287,9 +287,9 @@ python main.py --offline
 
 ## 模型架构
 
-![图 1　由图消息和路径分支得到两个排序头共享的表示](docs/figures/paper/Figure1-zh.svg)
+<img src="docs/figures/paper/Figure1-zh.svg" alt="图 1　由图消息和路径分支得到两个排序头共享的表示" width="100%">
 
-![图 2　证据注意力、图 Transformer 与路径 Transformer](docs/figures/paper/Figure2-zh.svg)
+<img src="docs/figures/paper/Figure2-zh.svg" alt="图 2　证据注意力、图 Transformer 与路径 Transformer" width="100%">
 
 对适用的解剖部位与基因表达事实，四种源值变换各占 0.25。学习得到的四分量通过共享边上下文影响注意力和消息。记录观测位区分证据是否存在。图中没有同一解剖部位与基因同时具备两种极性的观测，Both 表示两种学习强度的乘积。两个任务均使用各自预测头的原始 logit 排序。[模型与公式](docs/model.md) · [正文图 1–5、补充图 S1–S7 及 Visio 源图](docs/manuscript_figures.zh-CN.md)
 
@@ -297,7 +297,7 @@ python main.py --offline
 
 在 R0F2 和 R0F3 各两次初始化的开发集重训中，关闭路径融合后四次 Support AP 均降低，整体差值为 +0.78 个百分点。保留来源编码与动态四分量的对应差值为 +0.54 和 +0.34。去掉显式证据词元后 AP 略高。四项 Contra 区间均包含零。
 
-![图 4　开发查询覆盖率及固定权重下的路径干预](docs/figures/paper/Figure4-zh.svg)
+<img src="docs/figures/paper/Figure4-zh.svg" alt="图 4　开发查询覆盖率及固定权重下的路径干预" width="100%">
 
 在五折开发面板上固定模型与候选，仅在推理时关闭路径融合，Support AP 从 0.8733 降到 0.8692。路径权重有助于选择待检查路径，删去路径后需重新计算分数才能量化其影响。[路径干预与覆盖率](experiments/paper/README.zh-CN.md#components-and-paths)
 
@@ -329,6 +329,6 @@ python main.py --offline
 
 在这些内层开发面板上，EviHGT 的 Support AP 相比 HGT-D1 和 PairMLP-D1 分别提高 3.81 和 5.02 个百分点。逐折留出时，对应差值为 3.21 和 5.65 个百分点。[实验图与评估协议](docs/experiments.md)
 
-![补充图 S5　开发集逐疾病 AP 差值](docs/figures/paper/FigureS5-zh.svg)
+<img src="docs/figures/paper/FigureS5-zh.svg" alt="补充图 S5　开发集逐疾病 AP 差值" width="100%">
 
 在 314 个 Contra 疾病中，EviHGT 的 AP 在 50 个疾病上高于按开发集选模的 HGTDR-adapted-contra，99 个持平，165 个更低。[补充图 S5 的 Visio 文件](docs/figures/paper/FigureS5-zh.vsdx)

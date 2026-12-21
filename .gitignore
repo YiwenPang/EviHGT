@@ -2,9 +2,25 @@
 /data/**
 !/data/.gitkeep
 
+# Protect database downloads and encoder weights copied outside data/.
+[Dd]rug[Bb]ank*.xml*
+[Dd]rug[Bb]ank*.xsd
+[Dd]rug[Bb]ank*.zip
+[Dd]rug[Bb]ank*.sdf*
+full database.xml*
+full database.zip
+pytorch_model*.bin
+
 # All local runtime products, including logs, predictions and checkpoints.
 /outputs/**
 !/outputs/.gitkeep
+*.log
+events.jsonl
+**/rankings/support*.csv
+**/rankings/contra*.csv
+**/explanations/queries/*.json
+**/explanations/index.json
+report.html
 *.pt
 *.pth
 *.ckpt
@@ -39,11 +55,28 @@ dist/
 Thumbs.db
 *.tmp
 *.partial
+~$*
+*.lnk
 
 # Credentials and private machine configuration.
 .env
 .env.*
 *.pem
 *.key
+*.p12
+*.pfx
+.netrc
+_netrc
+.git-credentials
+*.local.yaml
+*.local.yml
+*.local.json
+*.local.toml
 credentials*.json
 secrets*.json
+credentials*.yaml
+credentials*.yml
+secrets*.yaml
+secrets*.yml
+secrets.toml
+token.json

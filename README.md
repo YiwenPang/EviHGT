@@ -20,7 +20,7 @@ Each R0 fold excludes its evaluation pairs from training and inner development. 
 
 EviHGT, HGT-D1 and PairMLP-D1 share inputs, sampling, loss and update counts. EviHGT gained **3.21 and 5.65 Support AP points** over these two matched controls. The Contra interval against HGT-D1 included zero. All methods used scheduled endpoints. Task-specific HGTDR models used a different objective and update budget and achieved the highest AP on both tasks.
 
-![Figure 3. Held-out AP differences and paired intervals across candidate restrictions](docs/figures/paper/Figure3-en.svg)
+<img src="docs/figures/paper/Figure3-en.svg" alt="Figure 3. Held-out AP differences and paired intervals across candidate restrictions" width="100%">
 
 [Protocol and ablations](experiments/paper/) · [Metrics by panel](experiments/paper/rankings.csv) · [Paired intervals](experiments/paper/paired_AP.csv)
 
@@ -142,7 +142,7 @@ Use `--raw-config`, `--config` or `--report-config` to select another YAML file.
 
 The default command runs FULL on one fold, R0F1 (`R0` is repeat 0; `F1` is fold 1). All three training cycles belong to that same fold. The raw recipe reconstructs its original memberships and fixed sampling plan.
 
-For CPU training, add `--config configs/cpu.yaml`. If raw preparation must also use CPU, copy `configs/raw.yaml`, set `feature_device: cpu`, and pass that copy with `--raw-config`. In PyCharm, select the same interpreter and run `main.py` from the repository root.
+For CPU training, add `--config configs/cpu.yaml`. To prepare the data on CPU as well, copy `configs/raw.yaml` to `configs/raw.local.yaml`, set `feature_device: cpu` in the copy and pass `--raw-config configs/raw.local.yaml`. Git ignores `*.local.yaml` files so you can keep machine-specific paths in the copy. In PyCharm, select the same interpreter and run `main.py` from the repository root.
 
 ### Environment and measured resources
 
@@ -172,7 +172,7 @@ These software versions come from workstation snapshots; the original training r
 
 The current `main.py` evaluates after each of the three cycles and also exports rankings, explanations and an HTML report. Its complete wall time has not yet been measured. RAM and GPU figures are maxima among logged samples; full-workflow and instantaneous peaks were not recorded. Disk figures are retained logical file sizes, with system Python, drivers and download staging excluded. Allow additional space for temporary files and new outputs. The current workflow maintains one rolling `checkpoints/latest.pt`; its final output size has not yet been measured.
 
-![Measured time composition of the historical single-fold R0F1 run and retained disk usage](docs/assets/resource_profile_en.svg)
+<img src="docs/assets/resource_profile_en.svg" alt="Measured time composition of the historical single-fold R0F1 run and retained disk usage" width="100%">
 
 [Resource measurements, scope and source checksums](docs/resource_reference.json)
 
@@ -266,9 +266,9 @@ Offline preparation requires the exact pinned Open Targets and encoder files; it
 
 ## Architecture
 
-![Figure 1. Graph messages and the path branch feed a shared representation for both heads](docs/figures/paper/Figure1-en.svg)
+<img src="docs/figures/paper/Figure1-en.svg" alt="Figure 1. Graph messages and the path branch feed a shared representation for both heads" width="100%">
 
-![Figure 2. Evidence attention, graph Transformer and path Transformer](docs/figures/paper/Figure2-en.svg)
+<img src="docs/figures/paper/Figure2-en.svg" alt="Figure 2. Evidence attention, graph Transformer and path Transformer" width="100%">
 
 For applicable anatomy–gene expression facts, each source-value transform receives weight 0.25. The learned components enter attention and messages through the shared edge context. Observation flags identify recorded evidence. No anatomy–gene pair had observations of both polarities. Both is the product of two learned strengths. Each task ranks by its own raw logit. [Model equations](docs/model.md) · [Figures 1–5 and S1–S7 with Visio sources](docs/manuscript_figures.md)
 
@@ -276,7 +276,7 @@ For applicable anatomy–gene expression facts, each source-value transform rece
 
 Paired development runs with two initializations each on R0F2 and R0F3 showed lower Support AP after removing path fusion in all four comparisons. The overall difference was +0.78 points. The corresponding differences for retaining provenance and dynamic components were +0.54 and +0.34. Removing explicit evidence-token embeddings gave slightly higher AP. All four Contra intervals included zero.
 
-![Figure 4. Development query coverage and fixed-model path interventions](docs/figures/paper/Figure4-en.svg)
+<img src="docs/figures/paper/Figure4-en.svg" alt="Figure 4. Development query coverage and fixed-model path interventions" width="100%">
 
 Holding models and candidates fixed on five development folds, bypassing path fusion at inference lowered Support AP from 0.8733 to 0.8692. Path weights help identify paths for inspection. Recomputing a score after deletion measures the impact on that prediction. [Path interventions and coverage](experiments/paper/README.md#components-and-paths)
 
@@ -308,6 +308,6 @@ The table summarizes five inner development folds of repeat R0 from the original
 
 On these inner panels, EviHGT exceeded HGT-D1 by 3.81 Support AP points and PairMLP-D1 by 5.02. The corresponding gains on within-fold holdouts were 3.21 and 5.65 points. [Experiment figures and evaluation protocol](docs/experiments.md)
 
-![Supplementary Figure S5. Within-disease AP differences on the development panels](docs/figures/paper/FigureS5-en.svg)
+<img src="docs/figures/paper/FigureS5-en.svg" alt="Supplementary Figure S5. Within-disease AP differences on the development panels" width="100%">
 
 Against development-selected HGTDR-adapted-contra, EviHGT had higher AP for 50 of the 314 Contra diseases, tied for 99 and had lower AP for 165. [Visio for Supplementary Figure S5](docs/figures/paper/FigureS5-en.vsdx)
