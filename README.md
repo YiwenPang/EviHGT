@@ -22,7 +22,7 @@ EviHGT gained **3.21 and 5.65 Support AP points** over HGT-D1 and PairMLP-D1, re
 
 <img src="docs/figures/paper/Figure3-en.svg" alt="Figure 3. Held-out AP differences and paired intervals across candidate restrictions" width="100%">
 
-[Protocol and ablations](experiments/paper/) · [Metrics by panel](experiments/paper/rankings.csv) · [Paired intervals](experiments/paper/paired_AP.csv)
+[Protocol and ablations](experiments/paper/) · [Metrics by panel](experiments/paper/rankings.csv) · [Paired intervals](experiments/paper/paired_AP.csv) · [Data and method references](experiments/paper/README.md#sources)
 
 Run the commands below from the repository root. By default, `main.py` prepares the raw databases, trains FULL for three cycles on one fold (R0F1), evaluates both development outputs and exports rankings, path explanations and an HTML report.
 
@@ -95,7 +95,7 @@ Check the filenames, OptimusKG hashes and DrugBank XML/XSD headers:
 python check_data.py
 ```
 
-The check reads the source files without changing them. Keep raw and derived data in the Git-ignored `data/` directory. Missing pinned Open Targets 25.06 and ChemBERTa/BioBERT files are downloaded into `data/cache/` during preparation. Database parsing and encoder inference run locally.
+The check reads the source files without changing them. Keep raw and derived data in the Git-ignored `data/` directory. Missing pinned [Open Targets](https://doi.org/10.1093/nar/gkae1128) 25.06 and ChemBERTa/BioBERT files are downloaded into `data/cache/` during preparation. Database parsing and encoder inference run locally.
 
 <a id="try-the-public-checks"></a>
 

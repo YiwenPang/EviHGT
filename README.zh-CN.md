@@ -22,7 +22,7 @@ EviHGT 的 Support AP 比 HGT-D1 和 PairMLP-D1 分别高 **3.21 和 5.65 个百
 
 <img src="docs/figures/paper/Figure3-zh.svg" alt="图 3　不同候选范围下的逐折留出 AP 差值与配对区间" width="100%">
 
-[完整协议与消融结果](experiments/paper/README.zh-CN.md) · [各组指标](experiments/paper/rankings.csv) · [配对区间](experiments/paper/paired_AP.csv)
+[完整协议与消融结果](experiments/paper/README.zh-CN.md) · [各组指标](experiments/paper/rankings.csv) · [配对区间](experiments/paper/paired_AP.csv) · [数据与方法出处](experiments/paper/README.zh-CN.md#sources)
 
 以下命令均在仓库根目录执行。默认的 `main.py` 从原始数据库开始，在 R0F1 单折训练 FULL 三个周期，评估两项开发集输出，并生成排名、路径解释和 HTML 报告。
 
@@ -99,7 +99,7 @@ data/
 python check_data.py
 ```
 
-该命令只读原始文件。原始数据和派生数据保存在已被 Git 忽略的 `data/` 下。准备阶段会将缺失的固定版本 Open Targets 25.06、ChemBERTa 和 BioBERT 文件下载至 `data/cache/`；数据库解析和编码器推理均在本机执行。
+该命令只读原始文件。原始数据和派生数据保存在已被 Git 忽略的 `data/` 下。准备阶段会将缺失的固定版本 [Open Targets](https://doi.org/10.1093/nar/gkae1128) 25.06、ChemBERTa 和 BioBERT 文件下载至 `data/cache/`；数据库解析和编码器推理均在本机执行。
 
 <a id="try-the-public-checks"></a>
 <a id="optional-cpu-smoke-test"></a>

@@ -40,7 +40,7 @@ The DrugCentral subset keeps all U and only Support positives that cite DrugCent
 | Contra | UMLS screen | 173 | 0.8823 | 0.8634 | 0.9134 | +1.89 [−0.84, 4.62] |
 | Contra | Degree matched | 87 | 0.8139 | 0.7874 | 0.8278 | +2.66 [−3.45, 8.57] |
 
-Table 3 groups each disease and fold by the fraction of positives. A disease can contribute to different strata across folds. Random gives expected AP under a uniform permutation of the candidates. The `Pfrac_*` rows in [rankings.csv](rankings.csv) record these strata.
+Table 3 groups each disease and fold by the fraction of positives. A disease can contribute to different strata across folds. Random gives expected AP under a uniform permutation of the candidates. For a list of n candidates, we set k = n in Eq. (4) of [Manzhos et al.](https://doi.org/10.15559/26-vmsta298). The `Pfrac_*` rows in [rankings.csv](rankings.csv) record these strata.
 
 | Task | P fraction | Diseases | Random | Popularity | PairMLP-D1 | HGT-D1 | EviHGT | HGTDR |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -81,7 +81,7 @@ Table 4 and [Figure 5](../../docs/figures/paper/Figure5-en.svg) use three R0F0 S
 | Central nervous system neoplasm | 18/12/6 | 0.9500 | 0.9792 | 1.0000 | 1.0000 |
 | Mature B-cell neoplasm | 16/12/4 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
 
-All 16 unlabeled candidates were selected before the literature review. None of the records reviewed established efficacy for the specific drug entity, disease and treatment outcome together. All candidates retained their U labels. These examples illustrate ranking and review, without estimating a discovery rate.
+All 16 unlabeled candidates were selected before the literature review. None of the records reviewed established efficacy for the specific drug entity, disease and treatment outcome together. All candidates retained their U labels. For example, the [review retrieved for C03](https://pubmed.ncbi.nlm.nih.gov/38977507/) discussed dasiglucagon, hypoglycemia and Alzheimer’s disease risk. It did not assess dasiglucagon for deep vein thrombosis. These examples illustrate ranking and review, without estimating a discovery rate.
 
 ## Entity holdouts and first-approval cohort
 
@@ -101,6 +101,16 @@ Table 5 uses a separate fit with seed 42 for each split. Edges incident to held-
 On held-out diseases, fixed-endpoint HGTDR achieved 0.5129 on Support and 0.7255 on Contra. The corresponding EviHGT differences were +5.74 [2.05, 9.60] and −5.64 [−14.96, 3.61] points. Restricting positives to direct DrugCentral records left 51 diseases and Support AP of 0.5133 for EviHGT, 0.5807 for PairMLP-D1 and 0.4315 for HGTDR. Selecting HGTDR checkpoints by development performance produced +4.70 and −3.88 points under the alternative rule in Supplementary Table S8. [Development-selected results](../cold_start/hgtdr/results.json)
 
 The cohort included 253 drugs first approved in 2020–2023. All years used the same graph and feature snapshot. This design cannot evaluate predictions at historical cutoffs. The 95 Contra positives involved 12 drugs. We removed each of these 12 drugs in turn from P and U and recomputed AP with the original scores. Removing the drug with 56 positives left 32 of 79 diseases evaluable and shifted the gap from +23.81 to −3.15 points. Before omission, the gap was +2.64 in these 32 diseases and +38.23 in the other 47. [Leave-one-drug-out results](cohort_omissions.csv)
+
+<a id="sources"></a>
+
+## Data, methods and related work
+
+OptimusKG draws its expression presence and absence records from [Bgee](https://doi.org/10.1093/nar/gkae1118). We aggregate disease–gene evidence from eligible sources in [Open Targets](https://doi.org/10.1093/nar/gkae1128) 25.06.
+
+Drug features include [Morgan fingerprints](https://doi.org/10.1021/ci100050t). Disease features include [Human Phenotype Ontology (HPO)](https://doi.org/10.1093/nar/gkad1005) associations. For each positive–unlabeled pair, we use the [RankNet](https://doi.org/10.1145/1102351.1102363) logistic loss at unit temperature and multiply it by 1/2.
+
+[Nguyen et al.](https://doi.org/10.1038/s41540-025-00633-8) benchmarked heterogeneous network methods for drug repurposing. [BioPathNet](https://doi.org/10.1038/s41551-025-01598-z) uses multihop paths to predict indications and contraindications. [MRDGNN](https://doi.org/10.1016/j.compbiolchem.2026.109065) uses contraindication information when predicting indications. The introduction discusses all three studies. The comparisons in Table 1 exclude BioPathNet and MRDGNN.
 
 ## Files and checks
 
