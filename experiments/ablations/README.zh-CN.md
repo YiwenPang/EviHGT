@@ -4,7 +4,7 @@
 
 [English](README.md)
 
-本页默认任务对应补充表 S7 的早期对照。[表 2](../paper/README.zh-CN.md#components-and-paths)采用 R0F2 和 R0F3 各两种初始化，分别干预来源编码和证据词元。`CONTENT_ZERO` 同时去掉两者。
+本页默认任务对应补充材料 S7 的早期对照。[表 2](../paper/README.zh-CN.md#components-and-paths)采用 R0F2 和 R0F3 各两种初始化，分别干预来源编码和证据词元。`CONTENT_ZERO` 同时去掉两者。
 
 项目主入口可运行损失与证据干预的配对实验。本目录也收录了早期的六变体留出实验。该实验采用了当时的模型、数据划分与检查点选择规则。
 
@@ -43,7 +43,7 @@ python main.py --experiment losses --smoke
 
 源码包括[损失定义](development/src/evi_hgt_loss_comparison/losses.py)、[首折执行程序](development/src/evi_hgt_loss_comparison/runner.py)、[两折执行程序](development/src/evi_hgt_paired_losses/runner.py)和[配对采样计划](development/src/evi_hgt_paired_losses/sampling.py)。[消融执行程序](development/src/evi_hgt_evidence_ablation/runner.py)复用乘以二分之一的 softplus 更新，并在每个逻辑步核对与 FULL 的九个采样字段。[模型钩子](development/src/evi_hgt_evidence_ablation/model.py)调用[原始干预代码](development/src/evi_hgt/ranking_protocol/model.py)。
 
-- **Content zero** 将池化后的证据内容向量和来源向量置零。其他输入字段和模型结构保持原样，实际梯度传播发生变化。AP 差异随数据折及输出通道而异。
+- **Content zero** 将记录编码器输入中的 64 维证据词元均值和 16 维来源向量同时置零，事实级来源均值也为零。保留属性词元、数值字段和观测标记。
 - **Constant quality** 将适用位置的四个证据分量固定为 0.25，并保留可用性掩码。相较于该变体，FULL 的禁忌证 AP 在 R0F1 和 R1F0 分别提高 0.92 和 0.09 个百分点，治疗支持 AP 在两折各低约 0.11 个百分点。
 
 配对比较采用固定的三周期终点，在内层开发面板上评估。R1F0 的 sigmoid 实验从检查点恢复时重放了 116 次有日志记录的更新。对齐依据是逻辑更新编号，重放记录的样本标识也会核对。实际计算量有差别。[原始重放计数与执行程序](development/scripts/paired_losses/recovery/recovery_excerpts.py)和[后续执行及汇总代码](development/scripts/evidence_ablation/recovery/recovery_excerpts.py)保留了恢复过程的相关代码。后者复用一个已完成的证据干预，并完成其余三个实验臂。

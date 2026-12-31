@@ -57,7 +57,7 @@ The comparison covers 30 method–fold combinations. The queue trained 19 new mo
 3. The coordinator reads the exact run manifest and dispatches one method–fold job at a time. Native workers store the selected weights separately from their final recovery state. For the reused HGTDR fold R0F0, the retained epoch-222 weights produced the scores. [Training entry point](scripts/ranking_comparison/runtime.py) · [Coordinator](src/evi_hgt_ranking_comparison/runtime.py) · [Native checkpoint handling](src/evi_hgt_ranking_comparison/native_checkpoint.py) · [Reused weights](src/evi_hgt_ranking_comparison/reuse.py)
 4. Scoring uses the development membership and checks the candidate and checkpoint identities. ROC-AUC and AP group exactly tied scores. Top-K metrics use canonical drug ID to break ties and cap K at the available candidate count. A disease needs at least one P and one U. For the R0 table, metrics are averaged over the eligible folds of each disease, then equally across diseases. [Development scoring](src/evi_hgt_ranking_comparison/runtime_evaluation.py) · [Metric definitions](src/evi_hgt_ranking_comparison/metrics.py) · [R0 table calculation](summarize_r0.py)
 
-Under this estimator, support AP was 0.873292 for FULL, 0.835220 for the matched HGT and 0.901453 for HGTDR-adapted. Within this original six-method comparison, HGT-D1 had the highest contra AP (0.897898), and Popularity had the highest contra ROC-AUC (0.932036) and NDCG@10 (0.934880). Averaging folds equally gives a different weighting and places Popularity first for contra AP in this group. The expanded [development table](../../README.md#development-results) also includes the later HGTDR-adapted-contra model, whose contra AP is 0.942237. These measurements concern recorded positives versus sampled unlabeled candidates, and all checkpoint and aggregation rules should accompany comparisons. [Figures and results](../../docs/experiments.md)
+Support AP was 0.873292 for FULL, 0.835220 for HGT-D1 and 0.901453 for HGTDR-adapted. The [development table](../../README.md#development-results) includes the separate HGTDR-adapted-contra fit, which reached Contra AP of 0.942237. These results use disease-first averaging over the five development folds. [Figures and results](../../docs/experiments.md)
 
 ## Source identity and running the checks
 
@@ -71,14 +71,16 @@ python -m pytest -o pythonpath=experiments/comparisons/src experiments/compariso
 
 With access to the private research results, the summary can be recomputed without loading a model. Pass the R0 audit JSON and the selected HGTDR R0F0 score cache. This historical fold records the candidate identities as individual rows. The utility checks the cache checksum and recomputes the membership digest from those rows.
 
+The example assumes the original score cache is available under the Git-ignored `data/epoch_0222/` directory.
+
 ```sh
-python experiments/comparisons/summarize_r0.py /path/to/metrics_audit.json /path/to/epoch_0222/validation.ROWS.json
+python experiments/comparisons/summarize_r0.py ../EviHGT-research/outputs/phase9/phase98/analysis_20261117/metrics_audit.json data/epoch_0222/validation.ROWS.json
 ```
 
 The named training source shows how the research runs constructed graphs, trained the methods, and selected checkpoints. The source uses descriptive aliases for research packages, storage paths, receipt fields and checkpoint parameter names. Historical manifests and checkpoints retain their original names and checksums. Each named training entry verifies its original research script against the registered digest and runs that script in the supplied research checkout. The coordinator applies the original manifest, permission and source checks. For example, this command prints the coordinator's arguments.
 
 ```sh
-python experiments/comparisons/scripts/ranking_comparison/runtime.py --research-root /path/to/research --help
+python experiments/comparisons/scripts/ranking_comparison/runtime.py --research-root ../EviHGT-research --help
 ```
 
 To obtain the matching source files and entry points from a Git checkout, run the following command from the repository root. Choose a new output directory.

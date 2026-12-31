@@ -51,7 +51,7 @@ U denotes unlabeled candidate pairs. The loss trains relative ordering: adding t
 
 ## Evaluation interpretation
 
-The default single-fold workflow evaluates the supplied development panels. The [paper results](../experiments/paper/) use separate within-fold holdouts for Table 1, development comparisons for Table 2 and entity holdouts for Table 5. Support compares verified indication P with validation U. Contra compares verified contraindication P with that same validation U pool. Both use the corresponding independent head.
+The default single-fold workflow evaluates the supplied development panels. The [paper results](../experiments/paper/) use held-out diseases and within-fold pair holdouts for Table 1, development comparisons for Table 2 and entity holdouts for Table 5. Support compares verified indication P with validation U. Contra compares verified contraindication P with that same validation U pool. Both use the corresponding independent head.
 
 ROC-AUC, AP, trapezoid AUPR and top-K metrics quantify separation of observed positives from U in a fixed candidate panel. Their interpretation depends on candidate selection and the positive associations that remain unlabeled.
 
@@ -59,7 +59,7 @@ Metrics are computed by disease and macro-averaged over diseases with both P and
 
 Candidate composition also sets the per-panel Precision@K ceiling: placing every P before U gives `min(P, effective_k) / effective_k`. A panel with fewer than K positives cannot fill the top K with P; when the total candidate count is below K, the denominator is the actual candidate count. Aggregate this ceiling in the same way as the reported precision.
 
-See [the paired ablations and path interventions](../experiments/paper/#components-and-paths) for Table 2 and [recorded ablations](experiments.md#historical-two-cell-ablations) for the two-cell comparison.
+See [the paired ablations and path interventions](../experiments/paper/#components-and-paths) for Table 2 and [recorded ablations](../experiments/ablations/#paired-loss-and-evidence-experiments) for the two-cell comparison.
 
 ## Leakage and provenance boundaries
 

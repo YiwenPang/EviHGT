@@ -15,7 +15,7 @@ python experiments/audit/verify_r0.py
 With the original local results tree, the following command also checks the artifact digests, validates candidate identities, and recomputes fold-level macro ROC-AUC, AP and NDCG@10 from the saved per-disease metrics. The files with per-candidate native scores allow the verifier to reconstruct their panel digests.
 
 ```sh
-python experiments/audit/verify_r0.py --research-root /path/to/original/EviHGT
+python experiments/audit/verify_r0.py --research-root ../EviHGT-research
 ```
 
 The verifier uses the local R0 metrics audit when it can identify a single copy. You can specify that file with `--artifact-index PATH`. If the index is missing or ambiguous, a Git clone containing the archived source revision can recover the original artifact locations from the recorded ledger. In all cases the published file checksums and panel identities apply.

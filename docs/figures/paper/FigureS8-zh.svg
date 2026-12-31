@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="580" viewBox="0 0 450 145">
+<text x="1" y="10" font-family="Times New Roman" font-size="10.4" text-anchor="start" fill="#161617" font-weight="bold" font-style="normal">a</text>
+<text x="111" y="10" font-family="SimSun" font-size="8.55" text-anchor="middle" fill="#161617" font-weight="normal" font-style="normal">治疗支持（196种疾病）</text>
+<line x1="62" x2="62" y1="81" y2="22" stroke="#373739" stroke-width="0.42"/>
+<line x1="59.4" x2="62" y1="81" y2="81" stroke="#373739" stroke-width="0.42"/>
+<text x="58" y="83.45" font-family="Times New Roman" font-size="7.5" text-anchor="end" fill="#161617" font-weight="normal" font-style="normal">0</text>
+<line x1="59.4" x2="62" y1="57.4" y2="57.4" stroke="#373739" stroke-width="0.42"/>
+<text x="58" y="59.85" font-family="Times New Roman" font-size="7.5" text-anchor="end" fill="#161617" font-weight="normal" font-style="normal">200</text>
+<line x1="59.4" x2="62" y1="33.8" y2="33.8" stroke="#373739" stroke-width="0.42"/>
+<text x="58" y="36.25" font-family="Times New Roman" font-size="7.5" text-anchor="end" fill="#161617" font-weight="normal" font-style="normal">400</text>
+<line x1="62" x2="217" y1="81" y2="81" stroke="#373739" stroke-width="0.42"/>
+<text x="29" y="54" font-family="SimSun" font-size="8" text-anchor="middle" fill="#161617" font-weight="normal" font-style="normal" transform="rotate(-90 29 54)">正例数</text>
+<rect x="67.5" y="29.788" width="11" height="51.212" fill="#A4B8CB" stroke="#373739" stroke-width="0.35"/>
+<text x="73" y="26.588" font-family="Times New Roman" font-size="8.1" text-anchor="middle" fill="#161617" font-weight="normal" font-style="normal">434</text>
+<line x1="73" x2="73" y1="96" y2="134" stroke="#373739" stroke-width="0.55"/>
+<text x="55" y="98.6" font-family="Times New Roman" font-size="8.2" text-anchor="end" fill="#161617" font-weight="normal" font-style="normal">EviHGT</text>
+<circle cx="73" cy="96" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<text x="55" y="117.6" font-family="Times New Roman" font-size="8.2" text-anchor="end" fill="#161617" font-weight="normal" font-style="normal">PairMLP-D1</text>
+<circle cx="73" cy="115" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<text x="55" y="136.6" font-family="Times New Roman" font-size="8.2" text-anchor="end" fill="#161617" font-weight="normal" font-style="normal">HGTDR</text>
+<circle cx="73" cy="134" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<rect x="89.5" y="57.164" width="11" height="23.836" fill="#A4B8CB" stroke="#373739" stroke-width="0.35"/>
+<text x="95" y="53.964" font-family="Times New Roman" font-size="8.1" text-anchor="middle" fill="#161617" font-weight="normal" font-style="normal">202</text>
+<line x1="95" x2="95" y1="96" y2="115" stroke="#373739" stroke-width="0.55"/>
+<circle cx="95" cy="96" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<circle cx="95" cy="115" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<circle cx="95" cy="134" r="1.55" fill="#D0D2D5" stroke="none" stroke-width="0.45"/>
+<rect x="111.5" y="72.976" width="11" height="8.024" fill="#A4B8CB" stroke="#373739" stroke-width="0.35"/>
+<text x="117" y="69.776" font-family="Times New Roman" font-size="8.1" text-anchor="middle" fill="#161617" font-weight="normal" font-style="normal">68</text>
+<line x1="117" x2="117" y1="96" y2="134" stroke="#373739" stroke-width="0.55"/>
+<circle cx="117" cy="96" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<circle cx="117" cy="115" r="1.55" fill="#D0D2D5" stroke="none" stroke-width="0.45"/>
+<circle cx="117" cy="134" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<rect x="133.5" y="74.51" width="11" height="6.49" fill="#CDD1D3" stroke="#373739" stroke-width="0.35"/>
+<text x="139" y="71.31" font-family="Times New Roman" font-size="8.1" text-anchor="middle" fill="#161617" font-weight="normal" font-style="normal">55</text>
+<line x1="139" x2="139" y1="115" y2="134" stroke="#373739" stroke-width="0.55"/>
+<circle cx="139" cy="96" r="1.55" fill="#D0D2D5" stroke="none" stroke-width="0.45"/>
+<circle cx="139" cy="115" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<circle cx="139" cy="134" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<rect x="155.5" y="72.386" width="11" height="8.614" fill="#A4B8CB" stroke="#373739" stroke-width="0.35"/>
+<text x="161" y="69.186" font-family="Times New Roman" font-size="8.1" text-anchor="middle" fill="#161617" font-weight="normal" font-style="normal">73</text>
+<line x1="161" x2="161" y1="96" y2="96" stroke="#373739" stroke-width="0.55"/>
+<circle cx="161" cy="96" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<circle cx="161" cy="115" r="1.55" fill="#D0D2D5" stroke="none" stroke-width="0.45"/>
+<circle cx="161" cy="134" r="1.55" fill="#D0D2D5" stroke="none" stroke-width="0.45"/>
+<rect x="177.5" y="72.032" width="11" height="8.968" fill="#CDD1D3" stroke="#373739" stroke-width="0.35"/>
+<text x="183" y="68.832" font-family="Times New Roman" font-size="8.1" text-anchor="middle" fill="#161617" font-weight="normal" font-style="normal">76</text>
+<line x1="183" x2="183" y1="115" y2="115" stroke="#373739" stroke-width="0.55"/>
+<circle cx="183" cy="96" r="1.55" fill="#D0D2D5" stroke="none" stroke-width="0.45"/>
+<circle cx="183" cy="115" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<circle cx="183" cy="134" r="1.55" fill="#D0D2D5" stroke="none" stroke-width="0.45"/>
+<rect x="199.5" y="64.598" width="11" height="16.402" fill="#CDD1D3" stroke="#373739" stroke-width="0.35"/>
+<text x="205" y="61.398" font-family="Times New Roman" font-size="8.1" text-anchor="middle" fill="#161617" font-weight="normal" font-style="normal">139</text>
+<line x1="205" x2="205" y1="134" y2="134" stroke="#373739" stroke-width="0.55"/>
+<circle cx="205" cy="96" r="1.55" fill="#D0D2D5" stroke="none" stroke-width="0.45"/>
+<circle cx="205" cy="115" r="1.55" fill="#D0D2D5" stroke="none" stroke-width="0.45"/>
+<circle cx="205" cy="134" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<text x="231" y="10" font-family="Times New Roman" font-size="10.4" text-anchor="start" fill="#161617" font-weight="bold" font-style="normal">b</text>
+<text x="341" y="10" font-family="SimSun" font-size="8.55" text-anchor="middle" fill="#161617" font-weight="normal" font-style="normal">禁忌证（45种疾病）</text>
+<line x1="292" x2="292" y1="81" y2="22" stroke="#373739" stroke-width="0.42"/>
+<line x1="289.4" x2="292" y1="81" y2="81" stroke="#373739" stroke-width="0.42"/>
+<text x="288" y="83.45" font-family="Times New Roman" font-size="7.5" text-anchor="end" fill="#161617" font-weight="normal" font-style="normal">0</text>
+<line x1="289.4" x2="292" y1="54.182" y2="54.182" stroke="#373739" stroke-width="0.42"/>
+<text x="288" y="56.632" font-family="Times New Roman" font-size="7.5" text-anchor="end" fill="#161617" font-weight="normal" font-style="normal">50</text>
+<line x1="289.4" x2="292" y1="27.364" y2="27.364" stroke="#373739" stroke-width="0.42"/>
+<text x="288" y="29.814" font-family="Times New Roman" font-size="7.5" text-anchor="end" fill="#161617" font-weight="normal" font-style="normal">100</text>
+<line x1="292" x2="447" y1="81" y2="81" stroke="#373739" stroke-width="0.42"/>
+<text x="259" y="54" font-family="SimSun" font-size="8" text-anchor="middle" fill="#161617" font-weight="normal" font-style="normal" transform="rotate(-90 259 54)">正例数</text>
+<rect x="297.5" y="27.364" width="11" height="53.636" fill="#A4B8CB" stroke="#373739" stroke-width="0.35"/>
+<text x="303" y="24.164" font-family="Times New Roman" font-size="8.1" text-anchor="middle" fill="#161617" font-weight="normal" font-style="normal">100</text>
+<line x1="303" x2="303" y1="96" y2="134" stroke="#373739" stroke-width="0.55"/>
+<text x="285" y="98.6" font-family="Times New Roman" font-size="8.2" text-anchor="end" fill="#161617" font-weight="normal" font-style="normal">EviHGT</text>
+<circle cx="303" cy="96" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<text x="285" y="117.6" font-family="Times New Roman" font-size="8.2" text-anchor="end" fill="#161617" font-weight="normal" font-style="normal">PairMLP-D1</text>
+<circle cx="303" cy="115" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<text x="285" y="136.6" font-family="Times New Roman" font-size="8.2" text-anchor="end" fill="#161617" font-weight="normal" font-style="normal">HGTDR</text>
+<circle cx="303" cy="134" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<rect x="319.5" y="46.136" width="11" height="34.864" fill="#A4B8CB" stroke="#373739" stroke-width="0.35"/>
+<text x="325" y="42.936" font-family="Times New Roman" font-size="8.1" text-anchor="middle" fill="#161617" font-weight="normal" font-style="normal">65</text>
+<line x1="325" x2="325" y1="96" y2="115" stroke="#373739" stroke-width="0.55"/>
+<circle cx="325" cy="96" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<circle cx="325" cy="115" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<circle cx="325" cy="134" r="1.55" fill="#D0D2D5" stroke="none" stroke-width="0.45"/>
+<rect x="341.5" y="67.055" width="11" height="13.945" fill="#A4B8CB" stroke="#373739" stroke-width="0.35"/>
+<text x="347" y="63.855" font-family="Times New Roman" font-size="8.1" text-anchor="middle" fill="#161617" font-weight="normal" font-style="normal">26</text>
+<line x1="347" x2="347" y1="96" y2="134" stroke="#373739" stroke-width="0.55"/>
+<circle cx="347" cy="96" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<circle cx="347" cy="115" r="1.55" fill="#D0D2D5" stroke="none" stroke-width="0.45"/>
+<circle cx="347" cy="134" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<rect x="363.5" y="72.955" width="11" height="8.045" fill="#CDD1D3" stroke="#373739" stroke-width="0.35"/>
+<text x="369" y="69.755" font-family="Times New Roman" font-size="8.1" text-anchor="middle" fill="#161617" font-weight="normal" font-style="normal">15</text>
+<line x1="369" x2="369" y1="115" y2="134" stroke="#373739" stroke-width="0.55"/>
+<circle cx="369" cy="96" r="1.55" fill="#D0D2D5" stroke="none" stroke-width="0.45"/>
+<circle cx="369" cy="115" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<circle cx="369" cy="134" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<rect x="385.5" y="63.3" width="11" height="17.7" fill="#A4B8CB" stroke="#373739" stroke-width="0.35"/>
+<text x="391" y="60.1" font-family="Times New Roman" font-size="8.1" text-anchor="middle" fill="#161617" font-weight="normal" font-style="normal">33</text>
+<line x1="391" x2="391" y1="96" y2="96" stroke="#373739" stroke-width="0.55"/>
+<circle cx="391" cy="96" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<circle cx="391" cy="115" r="1.55" fill="#D0D2D5" stroke="none" stroke-width="0.45"/>
+<circle cx="391" cy="134" r="1.55" fill="#D0D2D5" stroke="none" stroke-width="0.45"/>
+<rect x="407.5" y="63.3" width="11" height="17.7" fill="#CDD1D3" stroke="#373739" stroke-width="0.35"/>
+<text x="413" y="60.1" font-family="Times New Roman" font-size="8.1" text-anchor="middle" fill="#161617" font-weight="normal" font-style="normal">33</text>
+<line x1="413" x2="413" y1="115" y2="115" stroke="#373739" stroke-width="0.55"/>
+<circle cx="413" cy="96" r="1.55" fill="#D0D2D5" stroke="none" stroke-width="0.45"/>
+<circle cx="413" cy="115" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+<circle cx="413" cy="134" r="1.55" fill="#D0D2D5" stroke="none" stroke-width="0.45"/>
+<rect x="429.5" y="45.6" width="11" height="35.4" fill="#CDD1D3" stroke="#373739" stroke-width="0.35"/>
+<text x="435" y="42.4" font-family="Times New Roman" font-size="8.1" text-anchor="middle" fill="#161617" font-weight="normal" font-style="normal">66</text>
+<line x1="435" x2="435" y1="134" y2="134" stroke="#373739" stroke-width="0.55"/>
+<circle cx="435" cy="96" r="1.55" fill="#D0D2D5" stroke="none" stroke-width="0.45"/>
+<circle cx="435" cy="115" r="1.55" fill="#D0D2D5" stroke="none" stroke-width="0.45"/>
+<circle cx="435" cy="134" r="2.35" fill="#161617" stroke="none" stroke-width="0.45"/>
+</svg>

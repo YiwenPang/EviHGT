@@ -9,6 +9,17 @@
 [Dd]rug[Bb]ank*.sdf*
 full database.xml*
 full database.zip
+# Unpacked schemas and local archives can be renamed by download tools.
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.bz2
+*.xz
+*.sdf
+*.xml
+*.xsd
 pytorch_model*.bin
 
 # All local runtime products, including logs, predictions and checkpoints.

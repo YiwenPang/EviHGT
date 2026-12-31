@@ -2,7 +2,7 @@
 
 [中文指南](README.zh-CN.md)
 
-[Paper results and checks](paper/) cover the within-fold holdouts, paired ablations, entity holdouts and sensitivity analyses. Run `python experiments/paper/verify.py` from the repository root with Python 3.11 or later to check the aggregate records. The portable commands below retain the development panels, default ablation runs and checkpoint rules of the original suites.
+[Paper results and checks](paper/) cover the within-fold holdouts, paired ablations, entity holdouts and sensitivity analyses. Run `python experiments/paper/verify.py` from the repository root with Python 3.11 or later to check the aggregate records. The public commands below cover the development comparisons in Supplementary Table S1, the early ablation and loss studies in Section S7 and the cold-start runs with development-selected HGTDR in Section S8. The within-fold pair scoring in Table 1, paired retraining in Table 2 and the PairMLP-D1 holdout comparator in Table 5 used separate research code. Their aggregate results are available in [paper/](paper/).
 
 ## Run from the source databases
 
@@ -55,13 +55,13 @@ From the repository root, run the following after the [one-time CPU installation
 python experiments/run_checks.py
 ```
 
-The command runs the public test suites, checks the five-fold ledger and the ablation source hashes, then trains and scores a small synthetic cold-start case. All fixtures are local or generated during the run. To inspect the output of just the cold-start example, run `python -B experiments/cold_start/synthetic/test_frozen_test_score.py`. It prints the temporary directory containing the checkpoint and `test/metrics.json`.
+The command checks the paper summaries, the five-fold ledger and the ablation source hashes, runs the public test suites, then trains and scores a small synthetic cold-start case. All fixtures are local or generated during the run. To inspect the output of just the cold-start example, run `python -B experiments/cold_start/synthetic/test_frozen_test_score.py`. It prints the temporary directory containing the checkpoint and `test/metrics.json`.
 
 With just Python, `python experiments/audit/verify_r0.py` checks the published fold ledger and `python experiments/ablations/verify.py sources` checks the published ablation files against their recorded hashes.
 
 ## Inputs for the paper experiments
 
-The archived run procedures use the inputs listed below. They preserve the original artifact identities, checkpoints, and analysis records.
+The archived procedures require the original research inputs, checkpoints and analysis records. The examples use `../EviHGT-research` for a local research directory alongside the public clone. Adjust relative paths to match your layout.
 
 | Study | What was evaluated | Inputs for the archived run procedure |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ The [single-fold pilot](pilot/) records the earlier shared support comparison. T
 
 ## Restore the archived source layout
 
-Historical run receipts bind the exact paths and checksums of the sources used at the time. From a Git clone containing the archived revision, the following command restores the earlier public source tree into a new directory.
+Historical run receipts bind the exact paths and checksums of the sources used at the time. From a Git clone containing revision `5251bd6ad157a169c23e42d0cc8d59d20f621fbd`, the following command restores the earlier public source tree into a new directory.
 
 ```sh
 python experiments/replay.py --output ../evihgt-replay-source

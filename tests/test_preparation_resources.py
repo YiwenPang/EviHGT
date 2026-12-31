@@ -1,6 +1,7 @@
 """Source downloads must be verified and must preserve existing inputs."""
 from hashlib import sha256
 from io import BytesIO
+from pathlib import PurePosixPath, PureWindowsPath
 
 import pytest
 
@@ -49,9 +50,17 @@ def test_wrong_download_is_not_published(tmp_path):
     assert not (tmp_path / "part-00000.parquet").exists()
 
 
-@pytest.mark.parametrize("name", ["../outside.parquet", "/outside.parquet", "C:/outside.parquet", "a\\b.parquet"])
-def test_manifest_cannot_escape_cache(tmp_path, name):
+@pytest.mark.parametrize("case", ["traversal", "posix", "windows", "backslash"])
+def test_manifest_cannot_escape_cache(tmp_path, case):
     entry = descriptor()
-    entry["name"] = name
+    # Construct local test paths without assuming a particular system drive.
+    outside = tmp_path.parent / "outside.parquet"
+    drive = tmp_path.drive or "X:"
+    entry["name"] = {
+        "traversal": "../outside.parquet",
+        "posix": str(PurePosixPath("/") / outside.name),
+        "windows": (PureWindowsPath(drive + "\\") / outside.name).as_posix(),
+        "backslash": "a\\b.parquet",
+    }[case]
     with pytest.raises(ValueError, match="filename"):
         ensure_cache_files([entry], tmp_path, offline=True)

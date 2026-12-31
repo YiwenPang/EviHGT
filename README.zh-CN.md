@@ -4,6 +4,20 @@
 
 EviHGT 是用于药物重定位的证据感知异构图 Transformer。针对一个疾病，模型分别对治疗支持（Support）和已记录禁忌证（Contra）进行药物排序。Support 纳入直接来源包含 DrugCentral 或最高临床试验阶段至少为 II 期的适应证，含在研用途。图消息和路径步通过同一事实标识读取属性与来源，所选路径可追溯到相应记录。
 
+<a id="cold-disease-results"></a>
+
+## 疾病及其他实体留出结果
+
+在 196 种留出疾病上，治疗支持 AP 为 **EviHGT 0.5703，HGTDR 第 300 轮 0.5129**，相差 +5.74 个百分点（95% 区间 2.05 至 9.60）。每病取前十名时，两者分别检出 777 和 696 个有记录的正例。改用开发集 AUC 最高的第 149 轮 HGTDR 后，AP 差值为 +4.70 个百分点（1.14 至 8.31）。
+
+在 45 种疾病的禁忌证排序上，按预定轮次比较，两者的 AP 分别为 0.6690 和 0.7255，差值为 −5.64 个百分点（−14.96 至 3.61）。按开发集选取第 53 轮 HGTDR 后，差值为 −3.88 个百分点（−11.03 至 2.73）。训练和推理均移除留出疾病的关联边，保留静态特征。每种疾病除正例外还有 64 个未标注候选。
+
+<img src="docs/figures/paper/Figure3-zh.svg" alt="图 3　留出疾病时的治疗支持排序" width="100%">
+
+四种实体留出均无可用路径。留出药物时，PairMLP-D1 两项 AP 均更高。2020–2023 年首次获批队列中的 253 种药物使用同一图与特征快照。95 个 Contra 正例涉及其中 12 种药物。剔除贡献 56 个正例的药物后，可评疾病从 79 种降为 32 种，EviHGT 相对 PairMLP-D1 的 Contra AP 差值从 +23.81 变为 −3.15 个百分点。[表 5 与逐药剔除分析](experiments/paper/README.zh-CN.md#entity-holdouts-and-first-approval-cohort)
+
+[实验图件与评价协议](docs/experiments.zh-CN.md) · [前 K 位检出总数](experiments/paper/cold_topk.csv) · [前十位交集](experiments/paper/cold_top10_overlap.csv)
+
 <a id="held-out-results"></a>
 
 ## 逐折留出结果
@@ -19,8 +33,6 @@ R0 五折的每个评估药病对均未进入当折训练和内层开发面板�
 | Popularity | 0.7526 | +8.69 [7.83, 9.52] | 0.8962 | −1.66 [−4.36, 1.09] |
 
 EviHGT 的 Support AP 比 HGT-D1 和 PairMLP-D1 分别高 **3.21 和 5.65 个百分点**。三个模型使用相同的端点特征（SideInfo 和冻结的 D1 向量）、采样计划、成对损失和更新次数。Contra 相对 HGT-D1 的差值区间包含零。各方法都用预定训练终点。分任务训练的 HGTDR 采用不同的目标和更新预算，在两项任务上 AP 均最高。
-
-<img src="docs/figures/paper/Figure3-zh.svg" alt="图 3　不同候选范围下的逐折留出 AP 差值与配对区间" width="100%">
 
 [完整协议与消融结果](experiments/paper/README.zh-CN.md) · [各组指标](experiments/paper/rankings.csv) · [配对区间](experiments/paper/paired_AP.csv) · [数据与方法出处](experiments/paper/README.zh-CN.md#sources)
 
@@ -91,7 +103,7 @@ data/
     └── edges.parquet
 ```
 
-本研究使用的 DrugBank XML 头部记录为 `version="5.1"`、`exported-on="2026-04-23"`；该头部不能确定补丁版本。请保留自己导出文件的版本信息和校验值。2026 年 11 月 26 日核查时，DrugBank 官方页面提示学术下载暂停；可使用已有的获授权完整导出，或通过提供方获取访问权限。仓库不提供 DrugBank 数据文件。[下载细节与 OptimusKG 直链](docs/data.md#download-and-place-the-source-databases)
+研究使用经授权的 DrugBank XML，文件头记录 `version="5.1"` 和 `exported-on="2026-04-23"`，未给出补丁版本。请保留所用版本和校验值。XML 和配套模式文件须从 DrugBank 获取，仓库不分发这些文件。[原始文件与 OptimusKG 链接](docs/data.md#download-and-place-the-source-databases)
 
 检查文件名、OptimusKG 哈希和 DrugBank XML/XSD 头部：
 
@@ -157,55 +169,28 @@ python main.py
 
 ### 环境与实测资源占用
 
-参考工作站及其已记录的软件环境如下：
-
-| 项目 | 配置 |
-| --- | --- |
-| 操作系统 | Windows 11 专业工作站版，64 位 |
-| CPU | Intel Core Ultra 9 285K，24 核 / 24 线程 |
-| 已安装内存 | 64GiB |
-| GPU | NVIDIA GeForce RTX 5080，16GB |
-| Python / PyTorch | Python 3.14.6 / PyTorch 2.13.0+cu132 |
-| CUDA 构建 / 训练精度 | CUDA 13.2 / BF16 |
-
-软件版本来自工作站环境快照；原训练运行未单独保存包版本快照。上方安装示例使用 CUDA 12.8 构建，安装时应选择驱动支持的版本。[已记录的依赖版本](requirements-observed.txt)
-
-| 测量项目 | 实测值与范围 |
-| --- | --- |
-| 历史 FULL 单折运行：R0F1 | 墙钟时间 **10 小时 35 分 12 秒**：三个训练周期、20,541 次优化器更新、两次开发评估和固定诊断；从已有语料开始。 |
-| 其中的训练更新 | 8 小时 24 分 33 秒，含查询组装、前向、反向传播及优化器更新。 |
-| 原始数据准备 | 另一次完整准备运行用时 11 分 52 秒，当时辅助下载资源已缓存。 |
-| 进程内存 | **7.21GiB**，训练更新结束后记录的 RSS 最大值。 |
-| 显存 | **3.02GiB**，训练更新结束后记录的 PyTorch CUDA 保留显存最大值。 |
-| 数据及缓存存量 | **6.437GiB**，含四个原始文件、辅助缓存、保留的中间文件和带冻结特征的最终语料。 |
-| Python 环境 | 实测 `.venv` 占 3.369GiB，与上述数据合计 **9.806GiB**。 |
-| 历史 R0F1 训练输出 | 1.379GiB，含 23 份检查点；最终检查点为 58.92MiB。 |
-
-当前 `main.py` 在三个周期结束后分别评估，并额外导出排名、路径解释和 HTML 报告，其完整墙钟时间尚未实测。内存与显存数值是日志采样中的最大值，原记录未覆盖全流程或瞬时峰值。磁盘数值为保留文件的逻辑大小，不含系统 Python、驱动和下载暂存；运行时还需为临时文件及新增输出预留空间。当前工作流维护一个滚动更新的 `checkpoints/latest.pt`，本次完整流程的输出总量尚未实测。
-
-<img src="docs/assets/resource_profile_zh.svg" alt="历史 R0F1 单折运行的实测时间构成与磁盘文件存量" width="100%">
-
-[资源测量明细、范围与来源校验值](docs/resource_reference.json)
+R0F1 的运行记录来自一张 16 GB 的 RTX 5080。更新后日志中最大的显存预留量为 3.02 GiB。四个原始文件、预处理中间产物、缓存和已准备的语料合计 6.437 GiB。请另为环境、临时文件和运行输出预留空间。
 
 <a id="single-fold-and-multi-fold-runtime"></a>
 
 ### 单折与多折实验耗时
 
-**10 小时 35 分 12 秒**对应历史上的一次 R0F1 单折 FULL 运行。多折实验需要在每个折上分别训练模型，因此整组实验的耗时会随运行数量累积。
-
-| 历史 FULL 运行范围 | 已记录耗时 | 运行日期（UTC+8） |
-| --- | --- | --- |
-| 单折：R0F1，三个训练周期 | **10 小时 35 分 12 秒** | 原单折工作进程计时。 |
-| 一轮重复：R2 的全部五折 | **91.56 小时**，约 **3 天 19 小时 34 分** | 2026 年 11 月 4–8 日。 |
-| 后续补跑的 12 折队列 | **205.31 小时**，约 **8 天 13 小时 19 分** | 2026 年 10 月 30 日至 11 月 8 日。 |
-
-R2 时间窗从首折训练日志创建计至末折完成回执；12 折时间窗从队列工作进程启动计至最后一折完成，包含初始化和折间间隔。两者均包含开发评估与收尾。这 12 折均为新训练；另有三个折（含 R0F1）复用早期结果，不计入该队列时间窗。这些记录对应历史 FULL 运行；当前 `--experiment comparisons` 和 `--experiment all` 完整工作流的墙钟时间尚未实测。[计时定义与来源校验值](docs/resource_reference.json)
+在已有语料上，FULL 的一次三轮训练耗时 10 小时 35 分 12 秒，包含 20,541 次更新、两次开发集评估和诊断。当前命令在每轮结束后评估并导出报告。总耗时取决于实验类型与所选折数。[实测记录](docs/resource_reference.json)
 
 <a id="run-the-paper-experiments"></a>
 
 ## 运行论文实验
 
-公开流程中的 `comparisons` 对应补充表 S1 的内层开发比较，`ablations` 默认采用补充表 S7 的早期实验单元，`cold` 在疾病留出时按开发集选取 HGTDR。表 1、2、5 的评估范围和额外训练见[论文结果与复核说明](experiments/paper/README.zh-CN.md)。运行 `python experiments/paper/verify.py` 即可离线检查汇总数据。
+公开命令支持模型训练、内层开发集对照（S1）、早期消融（S7）、损失函数对照和实体留出。公开流程在疾病留出实验中按开发集 AUC 选择 HGTDR，论文表 1 的主比较使用第 300 轮。
+
+表 1 的逐折留出评分、表 2 的配对重训和表 5 的 PairMLP-D1 对照来自研究版。表 2 关闭路径融合时仍计算路径分支，以保持随机失活的抽样顺序。公开版的 `NO_PATH` 会跳过该分支。公开命令不能重建上述全部运行。[实验协议、汇总结果和核验方法](experiments/paper/README.zh-CN.md)
+
+以下命令可核验汇总结果并根据图中 44 个候选的名次重建双语图 7，无需授权数据库或模型权重。
+
+```sh
+python experiments/paper/verify.py
+python docs/figures/paper/source/figure7.py
+```
 
 沿用上文列出的四个原始文件。每条命令按所选实验准备图和候选集、运行各项任务并生成报告。安装 `requirements-preprocess.txt` 时会一并安装实验调度所需的 `filelock`。
 
@@ -291,23 +276,27 @@ python main.py --offline
 
 <img src="docs/figures/paper/Figure2-zh.svg" alt="图 2　证据注意力、图 Transformer 与路径 Transformer" width="100%">
 
-对适用的解剖部位与基因表达事实，四种源值变换各占 0.25。学习得到的四分量通过共享边上下文影响注意力和消息。记录观测位区分证据是否存在。图中没有同一解剖部位与基因同时具备两种极性的观测，Both 表示两种学习强度的乘积。两个任务均使用各自预测头的原始 logit 排序。[模型与公式](docs/model.md) · [正文图 1–5、补充图 S1–S7 及 Visio 源图](docs/manuscript_figures.zh-CN.md)
+对适用的解剖部位与基因表达事实，四种源值变换各占 0.25。学习得到的四分量通过共享边上下文影响注意力和消息。记录观测位区分证据是否存在。图中没有同一解剖部位与基因同时具备两种极性的观测，Both 表示两种学习强度的乘积。两个任务均使用各自预测头的原始 logit 排序。[模型与公式](docs/model.md) · [正文图 1–7、补充图 S1–S8 及 Visio 源图](docs/manuscript_figures.zh-CN.md)
 
 ## 路径与证据消融
 
-在 R0F2 和 R0F3 各两次初始化的开发集重训中，关闭路径融合后四次 Support AP 均降低，整体差值为 +0.78 个百分点。保留来源编码与动态四分量的对应差值为 +0.54 和 +0.34。去掉显式证据词元后 AP 略高。四项 Contra 区间均包含零。
+在 R0F2 和 R0F3 各用两组初始参数，共进行四组配对重训。保留路径融合时，四组治疗支持 AP 均提高，整体提高 0.78 个百分点。保留来源编码和动态四值分量分别提高 0.54 和 0.34 个百分点。禁忌证的四项差值区间均包含零。
 
-<img src="docs/figures/paper/Figure4-zh.svg" alt="图 4　开发查询覆盖率及固定权重下的路径干预" width="100%">
+<img src="docs/figures/paper/Figure4-zh.svg" alt="图 4　四组配对重训的 AP 差值" width="100%">
+
+去除证据词元后，治疗支持和禁忌证 AP 分别高 0.05 和 0.15 个百分点，两个 95% 区间均包含零。保留词元使证据类型和作用机制直接参与编码，并能与来源编码分开检验。这项消融没有评估解释质量。
+
+<img src="docs/figures/paper/Figure5-zh.svg" alt="图 5　证据覆盖率、路径删除和预测分数变化" width="100%">
 
 在五折开发面板上固定模型与候选，仅在推理时关闭路径融合，Support AP 从 0.8733 降到 0.8692。路径权重有助于选择待检查路径，删去路径后需重新计算分数才能量化其影响。[路径干预与覆盖率](experiments/paper/README.zh-CN.md#components-and-paths)
 
-<a id="cold-disease-results"></a>
+<img src="docs/figures/paper/Figure6-zh.svg" alt="图 6　正例占比、度数匹配和实体留出" width="100%">
 
-## 疾病及其他实体留出结果
+### 候选药物排序
 
-疾病留出时，训练和推理均移除关联边，保留静态特征。EviHGT 与固定第 300 个 epoch 的分任务 HGTDR 相比，Support AP 在 196 个疾病上为 0.5703 对 0.5129，差值 +5.74 [2.05, 9.60] 个百分点。Contra 在 45 个疾病上为 0.6690 对 0.7255，差值 −5.64 [−14.96, 3.61] 个百分点。按开发集选模得到的 +4.70 和 −3.88 属于补充表 S8 的另一种比较。
+三个 R0F0 开发集案例分别展示 AP 提高、降低和持平的情况。橙线连接同一药物在两个模型中的名次。未标注候选进入前十名不能证明其具有疗效。[图中名次与同分组](docs/figures/paper/source/ranks.json)
 
-四种实体留出均无可用路径。留出药物时，PairMLP-D1 两项 AP 均更高。2020–2023 年首次获批队列中的 253 种药物使用同一图与特征快照。95 个 Contra 正例涉及其中 12 种药物。剔除贡献 56 个正例的药物后，可评疾病从 79 种降为 32 种，EviHGT 相对 PairMLP-D1 的 Contra AP 差值从 +23.81 变为 −3.15 个百分点。[表 5 与逐药剔除分析](experiments/paper/README.zh-CN.md#entity-holdouts-and-first-approval-cohort)
+<img src="docs/figures/paper/Figure7-zh.svg" alt="图 7　三种疾病的候选药物名次" width="100%">
 
 <a id="development-results"></a>
 
@@ -327,7 +316,7 @@ python main.py --offline
 | TxGNN-adapted | 0.813216 | 0.778118 | 0.848928 | 0.876748 | 0.837941 | 0.884425 |
 | Popularity | 0.828239 | 0.789221 | 0.864763 | 0.932036 | 0.893040 | 0.934880 |
 
-在这些内层开发面板上，EviHGT 的 Support AP 相比 HGT-D1 和 PairMLP-D1 分别提高 3.81 和 5.02 个百分点。逐折留出时，对应差值为 3.21 和 5.65 个百分点。[实验图与评估协议](docs/experiments.md)
+在这些内层开发面板上，EviHGT 的 Support AP 相比 HGT-D1 和 PairMLP-D1 分别提高 3.81 和 5.02 个百分点。逐折留出时，对应差值为 3.21 和 5.65 个百分点。[实验图与评估协议](docs/experiments.zh-CN.md)
 
 <img src="docs/figures/paper/FigureS5-zh.svg" alt="补充图 S5　开发集逐疾病 AP 差值" width="100%">
 

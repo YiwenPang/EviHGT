@@ -32,6 +32,7 @@ def main():
         env.update(TMPDIR=temporary, TEMP=temporary, TMP=temporary, CUDA_VISIBLE_DEVICES="-1")
         env.setdefault("PYTHONIOENCODING", "utf-8")
         checks = [
+            ("Paper metrics and top-K retrieval", ROOT, ["experiments/paper/verify.py"]),
             ("Five-fold comparison ledger", ROOT, ["experiments/audit/verify_r0.py"]),
             ("Published ablation source hashes", ROOT, ["experiments/ablations/verify.py", "sources"]),
         ]

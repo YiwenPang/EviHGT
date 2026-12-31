@@ -21,7 +21,7 @@
 在本仓库中使用研究工作区配置的解释器运行。
 
 ```sh
-python -m experiments.hgtdr_contra.run run --research-root /path/to/research-workspace
+python -m experiments.hgtdr_contra.run run --research-root ../EviHGT-research
 ```
 
 用 `--output` 在研究工作区的 `outputs` 下指定单独的输出目录。运行器在每个 epoch 完成后保存训练状态，并记录各折的选定权重和禁忌证指标。检查点记录适配器源码哈希和所在折的输入身份。恢复该适配器发起的任务时，请使用此检出版本。2026 年 11 月的实验调用研究检出目录中的 `src/evi_hgt_hgtdr_contra/` 软件包，其 `protocol.json` 保存五个原始适配器文件的 SHA-256。请将原始和派生数据、逐对预测、日志及权重保存在本地工作区。
@@ -39,5 +39,5 @@ python -m pytest -q tests/test_hgtdr_contra.py experiments/hgtdr_contra/tests/te
 另有九项测试核验数据绑定和原生训练，需要研究工作区的 Python 模块。运行时指定该工作区的源码路径。
 
 ```sh
-python -m pytest -q -o pythonpath=/path/to/research-workspace/src experiments/hgtdr_contra/tests/test_data.py experiments/hgtdr_contra/tests/test_trainer.py
+python -m pytest -q -o pythonpath=../EviHGT-research/src experiments/hgtdr_contra/tests/test_data.py experiments/hgtdr_contra/tests/test_trainer.py
 ```

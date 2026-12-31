@@ -1,0 +1,130 @@
+[
+  {
+    "disease_en": "Deep vein thrombosis",
+    "disease_zh": "深静脉血栓",
+    "example": "Metformin XR",
+    "example_hgt_rank": 9,
+    "positive_hgt_ranks": [
+      1,
+      3,
+      4,
+      7
+    ],
+    "evihgt_ranks_in_hgt_order": [
+      2,
+      3,
+      4,
+      1,
+      9,
+      6,
+      10,
+      7,
+      5,
+      8
+    ],
+    "hgt_ties": [],
+    "evihgt_ties": []
+  },
+  {
+    "disease_en": "Central nervous system neoplasm",
+    "disease_zh": "中枢神经系统肿瘤",
+    "example": "Donepezil hydrochloride",
+    "example_hgt_rank": 11,
+    "positive_hgt_ranks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "evihgt_ranks_in_hgt_order": [
+      4,
+      2,
+      3,
+      1,
+      5,
+      6,
+      8,
+      7,
+      9,
+      10,
+      18,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "hgt_ties": [
+      [
+        12,
+        16
+      ]
+    ],
+    "evihgt_ties": [
+      [
+        11,
+        15
+      ]
+    ]
+  },
+  {
+    "disease_en": "Mature B-cell neoplasm",
+    "disease_zh": "成熟B细胞肿瘤",
+    "example": "KX2-361",
+    "example_hgt_rank": 15,
+    "positive_hgt_ranks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "evihgt_ranks_in_hgt_order": [
+      5,
+      1,
+      2,
+      4,
+      10,
+      3,
+      11,
+      6,
+      7,
+      8,
+      9,
+      12,
+      14,
+      15,
+      13,
+      16
+    ],
+    "hgt_ties": [
+      [
+        4,
+        5
+      ]
+    ],
+    "evihgt_ties": [
+      [
+        6,
+        7
+      ]
+    ]
+  }
+]

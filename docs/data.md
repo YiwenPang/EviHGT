@@ -77,7 +77,7 @@ The raw recipe supports `cell: R0F1`. It reconstructs the historical candidate e
 
 ### Configure paths, devices and downloads
 
-Copy [configs/raw.yaml](../configs/raw.yaml) when changing source or cache locations. It contains these fields:
+Copy [configs/raw.yaml](../configs/raw.yaml) to `data/raw.local.yaml` when changing source or cache locations. Keep this local copy out of Git. Custom training settings can go in `data/run.local.yaml`. Pass it with `--config`. Keep local YAML files outside the checksum-verified `configs/` directory. The raw configuration contains the following fields.
 
 | Field | Purpose |
 | --- | --- |
@@ -92,7 +92,7 @@ Copy [configs/raw.yaml](../configs/raw.yaml) when changing source or cache locat
 Pass the copy explicitly:
 
 ```sh
-python main.py --mode prepare --raw-config /path/to/raw.yaml
+python main.py --mode prepare --raw-config data/raw.local.yaml
 ```
 
 The training configuration passed with `--config` determines `manifest`, `output_dir`, training `device` and `precision`. Its `manifest` must end with `manifest.json`. The default is `configs/default.yaml`; `configs/cpu.yaml` selects CPU/FP32 training. To prepare features on CPU as well, set `feature_device: cpu` in the raw configuration. Relative paths inside either YAML resolve from the repository root.
@@ -111,7 +111,7 @@ Preparation uses Open Targets associations from the allowed sources to replace t
 To use only verified caches:
 
 ```sh
-python main.py --mode prepare --raw-config /path/to/raw.yaml --offline
+python main.py --mode prepare --raw-config data/raw.local.yaml --offline
 ```
 
 Populate the caches during an online preparation or transfer the exact pinned cache files under their original filenames. Offline mode reports missing resources and stops. Existing files with unexpected hashes are preserved and rejected.
@@ -133,7 +133,7 @@ If a complete portable corpus is already available locally, keep its files and s
 If you have a completed original research workspace, export one cell explicitly:
 
 ```text
-python export_data.py --research-root /path/to/research --cell R0F1 --d1-root /path/to/frozen/features --output data/processed/corpus
+python export_data.py --research-root ../EviHGT-research --cell R0F1 --d1-root ../HGTDR/data/processed/competition_pilot_v1/features --output data/processed/corpus
 ```
 
 Export requires a completed masked corpus and a sealed sampling plan. It verifies the sampling seal, source hashes, membership digests, split mask, canonical graph, SideInfo arrays and D1 input provenance. The new directory contains training and both development panels, with the original 3G group order and conditional records. For a relocated research workspace, supply the former root from the manifests via `--recorded-root`.
@@ -141,7 +141,7 @@ Export requires a completed masked corpus and a sealed sampling plan. It verifie
 For normalized inputs prepared independently, copy `schemas/source.example.json`, fill its actual paths, counts, semantic audit declarations and hashes, then run:
 
 ```text
-python prepare_data.py --source /path/to/source.json --output data/processed/corpus
+python prepare_data.py --source data/source.json --output data/processed/corpus
 python main.py
 ```
 

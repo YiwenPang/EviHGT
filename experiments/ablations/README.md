@@ -2,7 +2,7 @@
 
 [中文指南](README.zh-CN.md)
 
-The default jobs on this page correspond to the earlier comparisons in Supplementary Table S7. [Table 2](../paper/#components-and-paths) uses R0F2 and R0F3, each with two seeds. Its separate provenance and evidence-token interventions differ from `CONTENT_ZERO`, which suppresses both together.
+The default jobs on this page correspond to the earlier comparisons in Supplementary Section S7. [Table 2](../paper/#components-and-paths) uses R0F2 and R0F3, each with two seeds. Its separate provenance and evidence-token interventions differ from `CONTENT_ZERO`, which suppresses both together.
 
 The main entry point runs the paired loss and evidence experiments. This directory also records the earlier six-variant holdout study, which used its own models, data splits, and checkpoint rule.
 
@@ -37,7 +37,7 @@ The complete comparison uses three development folds for loss selection and two 
 
 Read the [loss definitions](development/src/evi_hgt_loss_comparison/losses.py), [first-fold driver](development/src/evi_hgt_loss_comparison/runner.py), [two-fold driver](development/src/evi_hgt_paired_losses/runner.py) and [paired schedule](development/src/evi_hgt_paired_losses/sampling.py). The [ablation driver](development/src/evi_hgt_evidence_ablation/runner.py) reuses the half-softplus update and checks nine sampling fields against FULL at every logical step. Its [model hooks](development/src/evi_hgt_evidence_ablation/model.py) use the [original intervention code](development/src/evi_hgt/ranking_protocol/model.py).
 
-- **Content zero** sets the pooled evidence content and provenance vectors to zero. The remaining input fields and model structure are retained. Effective gradient flow changes. AP differences vary by fold and output channel.
+- **Content zero** zeroes the 64-dimensional mean evidence-token embedding and the 16-dimensional provenance vector at the record encoder input. The fact-level provenance mean is also zero. Property tokens, numeric fields and observation flags remain available.
 - **Constant quality** sets the four evidence masses to 0.25 at eligible positions and retains the availability mask. Relative to this variant, FULL increased contraindication AP by 0.92 and 0.09 percentage points in R0F1 and R1F0. Support AP was about 0.11 points lower in each fold.
 
 These comparisons use the fixed three-cycle endpoint on the inner development panels. The R1F0 sigmoid run repeated 116 logged updates after a checkpoint recovery. Matching uses the logical update number and checks the sample identities of repeated records. Physical compute differed. The recovery excerpts show the original [replay accounting and worker](development/scripts/paired_losses/recovery/recovery_excerpts.py) and the [continuation and reporting code](development/scripts/evidence_ablation/recovery/recovery_excerpts.py). The latter reused one completed intervention and finished the three remaining arms.

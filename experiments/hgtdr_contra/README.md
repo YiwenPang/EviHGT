@@ -17,7 +17,7 @@ The entry point uses the audited EviHGT research workspace with its ranking and 
 From this repository, use the interpreter configured for the research workspace.
 
 ```sh
-python -m experiments.hgtdr_contra.run run --research-root /path/to/research-workspace
+python -m experiments.hgtdr_contra.run run --research-root ../EviHGT-research
 ```
 
 Use `--output` to choose a separate output directory under the research workspace's `outputs` directory. The runner saves training state at completed epochs and records the selected weights and contra panel metrics for each fold. Each checkpoint records the adapter source hashes and the identities of its fold inputs. Use this checkout to resume a run started with this adapter. The November 2026 run used the research checkout's `src/evi_hgt_hgtdr_contra/` package. Its `protocol.json` records the SHA-256 of all five original adapter files. Keep source and derived data, pair-level predictions, logs, and weights in the local workspace.
@@ -33,5 +33,5 @@ python -m pytest -q tests/test_hgtdr_contra.py experiments/hgtdr_contra/tests/te
 The nine additional tests of data binding and native training require the research workspace's Python modules. Supply its source path to run them.
 
 ```sh
-python -m pytest -q -o pythonpath=/path/to/research-workspace/src experiments/hgtdr_contra/tests/test_data.py experiments/hgtdr_contra/tests/test_trainer.py
+python -m pytest -q -o pythonpath=../EviHGT-research/src experiments/hgtdr_contra/tests/test_data.py experiments/hgtdr_contra/tests/test_trainer.py
 ```

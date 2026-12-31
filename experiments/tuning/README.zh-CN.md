@@ -8,4 +8,4 @@
 
 五组配对验证读数可重现记录中的选择。报告程序校验运行记录并使用本地归档产物生成历史扫描图。公开副本默认写入研究工作区的 outputs 下的报告目录。源码清单记录报告程序的公开版和原版两份校验值。通用选模代码和验证驱动存放在历史消融归档中。[五组验证读数](validation_objectives.csv) · [报告程序](tools/lr_tuning_report.py) · [源码清单](source_sha256.json) · [通用选模代码](../ablations/historical/src/evi_hgt/training/model_selection.py) · [验证驱动](../ablations/historical/src/evi_hgt/training/formal_driver.py)
 
-独立的内部开发集选模程序先按 support AUC、再按 AP 排列候选检查点，同分时取较早的训练步。该程序属于后续开发集协议，也为单折预实验提供了缓存对照。生成历史报告需要对应的研究软件包、运行清单和检查点。[内部开发集选模程序](src/evi_hgt/checkpoint_selection/selection.py) · [单折预实验](../pilot/README.zh-CN.md) · [历史验证图](../../docs/experiments.md#historical-validation-and-learning-rate-tuning)
+独立的内部开发集选模程序先按 support AUC、再按 AP 排列候选检查点，同分时取较早的训练步。该程序属于后续开发集协议，也为单折预实验提供了缓存对照。生成历史报告需要对应的研究软件包、运行清单和检查点。[内部开发集选模程序](src/evi_hgt/checkpoint_selection/selection.py) · [单折预实验](../pilot/README.zh-CN.md)

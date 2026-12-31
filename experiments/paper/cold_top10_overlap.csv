@@ -1,0 +1,15 @@
+task,FULL,cold_pair,hgtdr,positives
+support,0,0,1,139
+support,0,1,0,76
+support,0,1,1,55
+support,1,0,0,73
+support,1,0,1,68
+support,1,1,0,202
+support,1,1,1,434
+contra,0,0,1,66
+contra,0,1,0,33
+contra,0,1,1,15
+contra,1,0,0,33
+contra,1,0,1,26
+contra,1,1,0,65
+contra,1,1,1,100

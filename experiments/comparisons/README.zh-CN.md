@@ -67,7 +67,7 @@ HGT-D1 和 PairMLP-D1 需要匹配对照的依赖。HGTDR 方法还需要原生 
 3. 调度器读取对应的运行清单，每次启动一个方法在一折上的任务。原生训练进程将选定权重与训练结束时的恢复状态分开保存。HGTDR 复用的 R0F0 使用留存的第 222 个 epoch 权重评分。 [训练入口](scripts/ranking_comparison/runtime.py) · [调度器](src/evi_hgt_ranking_comparison/runtime.py) · [原生检查点处理](src/evi_hgt_ranking_comparison/native_checkpoint.py) · [复用权重](src/evi_hgt_ranking_comparison/reuse.py)
 4. 评分基于开发候选集，并核验候选与检查点身份。ROC-AUC 和 AP 将得分完全相同的候选归为一组。Top-K 指标按规范药物 ID 打破同分，并将 K 限定在可用候选数以内。每个可评估疾病至少含一个 P 和一个 U。R0 表先对每个疾病的可评估折取均值，再对疾病等权取均值。 [开发集评分](src/evi_hgt_ranking_comparison/runtime_evaluation.py) · [指标定义](src/evi_hgt_ranking_comparison/metrics.py) · [R0 表计算](summarize_r0.py)
 
-按这一汇总口径，FULL、匹配 HGT 和 HGTDR-adapted 的治疗支持 AP 分别为 0.873292、0.835220 和 0.901453。在原始六方法对比中，HGT-D1 的禁忌证 AP 最高（0.897898），Popularity 的禁忌证 ROC-AUC（0.932036）和 NDCG@10（0.934880）最高。若改用各折等权平均，Popularity 在这组方法中排名禁忌证 AP 第一。开发集结果表还收录了后来训练的 HGTDR-adapted-contra，其禁忌证 AP 为 0.942237。这些指标衡量的是已记录正例与抽样未标注候选的排序表现。引用结果时应注明检查点选择和汇总规则。 [开发集结果表](../../README.zh-CN.md#development-results) · [实验图与结果](../../docs/experiments.md)
+FULL、HGT-D1 和 HGTDR-adapted 的治疗支持 AP 分别为 0.873292、0.835220 和 0.901453。[开发集结果表](../../README.zh-CN.md#development-results)还包括单独训练的 HGTDR-adapted-contra，其禁忌证 AP 为 0.942237。五折开发集先在疾病内跨折平均，再对疾病等权平均。[实验图与结果](../../docs/experiments.zh-CN.md)
 
 <a id="source-identity-and-running-the-checks"></a>
 
@@ -83,14 +83,16 @@ python -m pytest -o pythonpath=experiments/comparisons/src experiments/compariso
 
 有原始研究结果时，可以直接重新计算汇总，省去加载模型。传入 R0 审计 JSON 和 HGTDR R0F0 选定检查点的评分缓存。历史评分缓存逐行记录该折的候选身份。工具会校验缓存，再从这些行重算候选集摘要。
 
+本例中，原始评分缓存存放在 Git 忽略的 `data/epoch_0222/` 下。
+
 ```sh
-python experiments/comparisons/summarize_r0.py /path/to/metrics_audit.json /path/to/epoch_0222/validation.ROWS.json
+python experiments/comparisons/summarize_r0.py ../EviHGT-research/outputs/phase9/phase98/analysis_20261117/metrics_audit.json data/epoch_0222/validation.ROWS.json
 ```
 
 具名归档的训练源码涵盖研究实验的图构建、训练和检查点选择。归档中给研究包、存储路径、回执字段和检查点参数使用了描述性别名。历史清单和检查点仍保存原名和校验值。各具名训练入口对照登记摘要核验原始研究脚本，再在指定的研究检出目录中运行。调度器按原始规则核验清单、权限和源码。以下命令可查看调度器的参数。
 
 ```sh
-python experiments/comparisons/scripts/ranking_comparison/runtime.py --research-root /path/to/research --help
+python experiments/comparisons/scripts/ranking_comparison/runtime.py --research-root ../EviHGT-research --help
 ```
 
 要从 Git 检出目录还原对应源码和入口，在仓库根目录运行以下命令，并选用一个新的输出目录。

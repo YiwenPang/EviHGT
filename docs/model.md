@@ -50,9 +50,9 @@ The half-softplus ranking objective depends on positive-versus-unlabeled logit d
 | `CONTENT_ZERO` | Zero evidence-text and provenance content blocks and the shared provenance output; keep properties, relations, and masks. |
 | `FACT_QUALITY_CONSTANT` | Use four equal fact masses where available; preserve unavailable masks and other edge-context fields. |
 
-All variants share the nominal parameter schema and initialization. A bypassed branch receives no active gradient. [Recorded development results](experiments.md#historical-two-cell-ablations) include the two-cell content and fact-quality ablations.
+All variants share the nominal parameter schema and initialization. A bypassed branch receives no active gradient. [Recorded development results](../experiments/ablations/#paired-loss-and-evidence-experiments) include the two-cell content and fact-quality ablations.
 
-The [paired development study](../experiments/paper/#components-and-paths) separately suppresses provenance and evidence-token embeddings. Those research interventions operate on different inputs from the joint `CONTENT_ZERO` variant. The [coverage counts](../experiments/paper/coverage.csv) show no polarity-applicable step on any of the extracted R0 development paths. The learned components can still affect the node states through graph messages.
+The [paired development study](../experiments/paper/#components-and-paths) separately suppresses provenance and evidence-token embeddings. The public `CONTENT_ZERO` variant removes both inputs together. In the paired retraining experiment in Table 2, the path computation still ran to preserve dropout draws and its output was excluded from both heads. The public `NO_PATH` variant skips the path computation. The [coverage counts](../experiments/paper/coverage.csv) show no polarity-applicable step on any of the extracted R0 development paths. The learned components can still affect the node states through graph messages.
 
 ## Implementation verification
 

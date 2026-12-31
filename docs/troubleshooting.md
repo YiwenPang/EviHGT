@@ -16,9 +16,9 @@ For a prepared corpus, install the runtime dependencies and run:
 python main.py --mode validate
 ```
 
-Corpus validation uses CPU memory for the input index and exits before model creation, training or CUDA/BF16 checks. Add `--config /path/to/run.yaml` if your corpus uses a nondefault configuration.
+Corpus validation uses CPU memory for the input index and exits before model creation, training or CUDA/BF16 checks. Add `--config data/run.local.yaml` if your corpus uses a nondefault configuration.
 
-A successful placement check does not create `data/processed/corpus/manifest.json`. Install `requirements-preprocess.txt` and run `python main.py` to prepare it and continue through training, development evaluation, rankings, explanations and the report. Use `--mode prepare` to stop after preparation, and `--raw-config /path/to/raw.yaml` for custom source/cache paths. The raw recipe supports R0F1. To check the complete software workflow on CPU without databases or network access, run `python main.py --smoke`. Its three updates use synthetic data.
+A successful placement check does not create `data/processed/corpus/manifest.json`. Install `requirements-preprocess.txt` and run `python main.py` to prepare it and continue through training, development evaluation, rankings, explanations and the report. Use `--mode prepare` to stop after preparation, and `--raw-config data/raw.local.yaml` for custom source/cache paths. The raw recipe supports R0F1. To check the complete software workflow on CPU without databases or network access, run `python main.py --smoke`. Its three updates use synthetic data.
 
 Failures print an explanation and the absolute traceback-log path. Inspect that file first. Training runs write `outputs/RUN_ID/logs/errors.log` and `events.jsonl`; early configuration/import failures use `outputs/logs/startup_errors.log`. Raw preparation reports Chinese phase messages and writes `output_dir/preparation/<attempt-id>/events.jsonl`, `errors.log` on failure and `completion.json` on success. Import and export utilities have their own logs. Preserve the original inputs and failed attempts while investigating.
 
@@ -26,7 +26,7 @@ Failures print an explanation and the absolute traceback-log path. Inspect that 
 
 | Symptom | Meaning and next step |
 | --- | --- |
-| `Missing file` from `check_data.py` | Check the extracted filename and its location relative to the repository root. For files in another checkout, use `python check_data.py --root /path/to/checkout`. Follow the [raw-file layout](data.md#download-and-place-the-source-databases). |
+| `Missing file` from `check_data.py` | Check the extracted filename and its location relative to the repository root. For files in another checkout, use `python check_data.py --root ../EviHGT-research`. Follow the [raw-file layout](data.md#download-and-place-the-source-databases). |
 | `Does not match OptimusKG release 2.0` | The file size or SHA-256 differs from the recorded aggregate input. Confirm the release and aggregate filename, and check for an incomplete download. Preserve the existing source file while investigating. |
 | `Cannot read the expected XML header` | Confirm that the archive was extracted and that the inputs are the full DrugBank XML and XSD, rather than a CSV, SDF, archive or downloaded web page. |
 | `UNVERIFIED DrugBank XML schema version` | The parser requires root attribute `version="5.1"`. Use the supported full XML and the schema from its release. The header check in `check_data.py` is narrower than the preparation schema checks. |
@@ -73,15 +73,16 @@ The CPU command above changes the training device. If preparation is also needed
 
 Paths inside the corpus manifest must be relative POSIX paths within the corpus directory. Absolute paths, parent traversal, backslashes and escaping symlinks are rejected. Move the **complete** portable corpus together with its manifest; its content identity does not depend on the containing directory.
 
-`manifest`, `output_dir` and paths inside the raw YAML resolve relative to the repository root. Explicit command-line paths such as `--config`, `--raw-config` and `--checkpoint` resolve from the process working directory, so use a correct working directory or an absolute path. The no-argument entry point locates its default configurations from the repository itself.
+`manifest`, `output_dir` and paths inside the raw YAML resolve relative to the repository root. Explicit command-line paths such as `--config`, `--raw-config` and `--checkpoint` resolve from the process working directory, so run these commands from the repository root. The no-argument entry point locates its default configurations from the repository itself.
 
-Old research manifests may contain their former absolute workspace root. Only the explicit migration utility handles this mapping:
+If an old research manifest records its former workspace root, pass that exact value to the migration utility. In PowerShell, read the value locally without saving it in the repository.
 
-```text
-python export_data.py --research-root /new/research --recorded-root /old/research --cell R0F1 --d1-root /local/frozen/features --output data/processed/corpus
+```powershell
+$recordedRoot = Read-Host 'Former root in the research manifest'
+python export_data.py --research-root ../EviHGT-research --recorded-root $recordedRoot --cell R0F1 --d1-root ../HGTDR/data/processed/competition_pilot_v1/features --output data/processed/corpus
 ```
 
-Use the actual former root recorded in those manifests, including its original Windows path form when applicable. This mapping is not needed by ordinary portable-corpus training.
+Preserve the Windows path format if the manifest uses it. Ordinary training on a portable corpus needs no mapping.
 
 A hash mismatch means a file differs from the recorded copy. Check for a partial copy, stale features, edits or files from another cell. Restore the matching file to resume a checkpoint, or audit and prepare a new corpus for a new run.
 

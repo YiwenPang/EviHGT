@@ -4,6 +4,20 @@
 
 EviHGT is an evidence-aware heterogeneous graph Transformer for drug repurposing. For a given disease, it ranks drugs separately for therapeutic support (Support) and recorded contraindications (Contra). Support covers indications citing DrugCentral directly or reaching at least phase II, including investigational uses. Graph messages and path steps retrieve properties and provenance through the same fact identifier, so selected paths can be traced to their source records.
 
+<a id="cold-disease-results"></a>
+
+## Disease and other entity holdouts
+
+On 196 held-out diseases, Support AP was **0.5703 for EviHGT and 0.5129 for HGTDR** at epoch 300. The difference was +5.74 percentage points (95% interval 2.05 to 9.60). Across the first ten positions per disease, EviHGT retrieved 777 recorded positives and HGTDR retrieved 696. Selecting HGTDR by development AUC (epoch 149) reduced the difference to +4.70 points (1.14 to 8.31).
+
+For Contra, AP on 45 diseases was 0.6690 and 0.7255 at the scheduled endpoints. The difference was −5.64 points (−14.96 to 3.61), or −3.88 points (−11.03 to 2.73) with HGTDR selected at epoch 53. The disease holdout removes incident edges during training and inference but retains static features. Each disease has 64 unlabeled candidates alongside its positives.
+
+<img src="docs/figures/paper/Figure3-en.svg" alt="Figure 3. Support ranking on the disease holdout" width="100%">
+
+All four entity holdouts returned zero paths. PairMLP-D1 led both tasks on held-out drugs. The 2020–2023 first-approval cohort used one graph and feature snapshot for all 253 drugs. Of these, 12 accounted for the 95 Contra positives. Removing the drug with 56 positives left 32 of 79 diseases evaluable and shifted the Contra AP difference between EviHGT and PairMLP-D1 from +23.81 to −3.15 points. [Table 5 and leave-one-drug-out analysis](experiments/paper/README.md#entity-holdouts-and-first-approval-cohort)
+
+[Experimental figures and protocols](docs/experiments.md) · [Top-K counts](experiments/paper/cold_topk.csv) · [Top-ten intersections](experiments/paper/cold_top10_overlap.csv)
+
 <a id="held-out-results"></a>
 
 ## Results on held-out pairs
@@ -19,8 +33,6 @@ Each R0 fold excludes its evaluation pairs from training and inner development. 
 | Popularity | 0.7526 | +8.69 [7.83, 9.52] | 0.8962 | −1.66 [−4.36, 1.09] |
 
 EviHGT gained **3.21 and 5.65 Support AP points** over HGT-D1 and PairMLP-D1, respectively. All three models used the same endpoint features (SideInfo and frozen D1 vectors), sampling schedule, pairwise loss and number of updates. The Contra interval against HGT-D1 included zero. All methods used scheduled endpoints. Task-specific HGTDR models used a different objective and update budget and achieved the highest AP on both tasks.
-
-<img src="docs/figures/paper/Figure3-en.svg" alt="Figure 3. Held-out AP differences and paired intervals across candidate restrictions" width="100%">
 
 [Protocol and ablations](experiments/paper/) · [Metrics by panel](experiments/paper/rankings.csv) · [Paired intervals](experiments/paper/paired_AP.csv) · [Data and method references](experiments/paper/README.md#sources)
 
@@ -87,7 +99,7 @@ data/
     └── edges.parquet
 ```
 
-The study's local DrugBank XML records `version="5.1"` and `exported-on="2026-04-23"`; the header does not identify its patch release. Keep your export's release information and checksums. As checked on 26 November 2026, DrugBank's public page reports a pause in academic downloads. Use an existing authorized full export or obtain access through the provider; the repository does not distribute DrugBank records. [Download details and direct OptimusKG links](docs/data.md#download-and-place-the-source-databases)
+The study used an authorized XML export marked `version="5.1"` and `exported-on="2026-04-23"`. The header omits the patch release. Keep your release identifier and checksums. Obtain the XML and matching schema from DrugBank. We do not distribute them. [Source files and OptimusKG links](docs/data.md#download-and-place-the-source-databases)
 
 Check the filenames, OptimusKG hashes and DrugBank XML/XSD headers:
 
@@ -146,51 +158,24 @@ For CPU training, add `--config configs/cpu.yaml`. To prepare the data on CPU as
 
 ### Environment and measured resources
 
-The reference workstation and its recorded software environment are:
-
-| Component | Configuration |
-| --- | --- |
-| OS | Windows 11 Pro for Workstations, 64-bit |
-| CPU | Intel Core Ultra 9 285K, 24 cores / 24 threads |
-| Installed RAM | 64GiB |
-| GPU | NVIDIA GeForce RTX 5080, 16GB |
-| Python / PyTorch | Python 3.14.6 / PyTorch 2.13.0+cu132 |
-| CUDA build / training precision | CUDA 13.2 / BF16 |
-
-These software versions come from workstation snapshots; the original training run did not save its own package snapshot. The installation example above uses a CUDA 12.8 build; choose a build supported by your driver. [Recorded packages](requirements-observed.txt)
-
-| Measurement | Recorded value and scope |
-| --- | --- |
-| Historical single-fold FULL run: R0F1 | **10h 35m 12s** wall time: three training cycles, 20,541 optimizer updates, two development evaluations and fixed diagnostics. Starts with an existing corpus. |
-| Training updates within that run | 8h 24m 33s, including query assembly, forward passes, backpropagation and optimizer steps. |
-| Raw-data preparation | 11m 52s in a separate completed preparation run, with auxiliary downloads already cached. |
-| Process RAM | **7.21GiB**, maximum RSS recorded after a training update. |
-| GPU memory | **3.02GiB**, maximum PyTorch CUDA reserved memory recorded after a training update. |
-| Retained data and caches | **6.437GiB**: four raw files, auxiliary caches, retained intermediate files and the prepared corpus with frozen features. |
-| Python environment | 3.369GiB for the measured `.venv`, bringing data plus this environment to **9.806GiB**. |
-| Historical R0F1 training outputs | 1.379GiB, including 23 checkpoints; the final checkpoint is 58.92MiB. |
-
-The current `main.py` evaluates after each of the three cycles and also exports rankings, explanations and an HTML report. Its complete wall time has not yet been measured. RAM and GPU figures are maxima among logged samples; full-workflow and instantaneous peaks were not recorded. Disk figures are retained logical file sizes, with system Python, drivers and download staging excluded. Allow additional space for temporary files and new outputs. The current workflow maintains one rolling `checkpoints/latest.pt`; its final output size has not yet been measured.
-
-<img src="docs/assets/resource_profile_en.svg" alt="Measured time composition of the historical single-fold R0F1 run and retained disk usage" width="100%">
-
-[Resource measurements, scope and source checksums](docs/resource_reference.json)
+The recorded R0F1 run used an RTX 5080 with 16 GB of memory. The highest logged GPU reservation after an update was 3.02 GiB. The four inputs, preprocessing intermediates, caches and prepared corpus together occupied 6.437 GiB. Allow additional space for the environment, temporary files and outputs.
 
 ### Single-fold and multi-fold runtime
 
-The **10h 35m 12s** reference covers one historical R0F1 FULL run. A multi-fold experiment trains a separate model for each fold, so its elapsed time accumulates across runs.
-
-| Historical FULL scope | Recorded duration | Period (UTC+8) |
-| --- | --- | --- |
-| One fold: R0F1, three training cycles | **10h 35m 12s** | Original single-fold worker timing. |
-| One repeat: all five R2 folds | **91.56h**, about **3d 19h 34m** | 4–8 November 2026. |
-| Queue of 12 additional folds | **205.31h**, about **8d 13h 19m** | 30 October–8 November 2026. |
-
-The R2 interval runs from the first fold's training-log creation to the final fold's completion receipt. The 12-fold interval runs from worker startup to the last completion receipt, including initialization and gaps between folds. Both include development evaluation and finalization. These 12 folds were newly trained; three other folds, including R0F1, reused earlier results and are outside this interval. These are historical FULL timings; the complete wall time of the current `--experiment comparisons` and `--experiment all` workflows has not yet been measured. [Timing definitions and source checksums](docs/resource_reference.json)
+One three-cycle FULL run on an existing corpus took 10 h 35 min 12 s for 20,541 updates, two development evaluations and diagnostics. The current command evaluates after each cycle and exports reports. Total runtime depends on the suite and selected folds. [Measurement details](docs/resource_reference.json)
 
 ## Run the paper experiments
 
-The public `comparisons` suite scores the inner development panels in Supplementary Table S1. The default `ablations` jobs use the earlier units in S7. The `cold` suite selects HGTDR on development data. See [paper results and checks](experiments/paper/) for the evaluation panels and additional training in Tables 1, 2 and 5. Run `python experiments/paper/verify.py` to check the aggregate records offline.
+The public commands cover training, inner development comparisons (S1), the earlier ablations (S7), loss comparisons and entity holdouts. The disease holdout in the public runner selects HGTDR by development AUC. The main comparison in Table 1 uses epoch 300.
+
+The within-fold scores in Table 1, paired retraining in Table 2 and PairMLP-D1 comparisons in Table 5 came from the research implementation. In Table 2, the path branch still ran to preserve the dropout sequence when fusion was disabled. The public `NO_PATH` option skips that branch. The public suites do not recreate all of those runs. [Protocol, aggregate results and checks](experiments/paper/README.md)
+
+Check the published summaries and rebuild both versions of Figure 7 from the 44 plotted ranks. These checks require no licensed records or model weights.
+
+```sh
+python experiments/paper/verify.py
+python docs/figures/paper/source/figure7.py
+```
 
 Use the same four source files from the download section. Each command prepares its graphs and evaluation candidates, runs the selected jobs, and writes an experiment report. The `requirements-preprocess.txt` installation includes `filelock` for experiment runs.
 
@@ -270,23 +255,27 @@ Offline preparation requires the exact pinned Open Targets and encoder files; it
 
 <img src="docs/figures/paper/Figure2-en.svg" alt="Figure 2. Evidence attention, graph Transformer and path Transformer" width="100%">
 
-For applicable anatomy–gene expression facts, each source-value transform receives weight 0.25. The learned components enter attention and messages through the shared edge context. Observation flags identify recorded evidence. No anatomy–gene pair had observations of both polarities. Both is the product of two learned strengths. Each task ranks by its own raw logit. [Model equations](docs/model.md) · [Figures 1–5 and S1–S7 with Visio sources](docs/manuscript_figures.md)
+For applicable anatomy–gene expression facts, each source-value transform receives weight 0.25. The learned components enter attention and messages through the shared edge context. Observation flags identify recorded evidence. No anatomy–gene pair had observations of both polarities. Both is the product of two learned strengths. Each task ranks by its own raw logit. [Model equations](docs/model.md) · [Figures 1–7 and S1–S8 with Visio sources](docs/manuscript_figures.md)
 
 ## Path and evidence ablations
 
-Paired development runs with two initializations each on R0F2 and R0F3 showed lower Support AP after removing path fusion in all four comparisons. The overall difference was +0.78 points. The corresponding differences for retaining provenance and dynamic components were +0.54 and +0.34. Removing explicit evidence-token embeddings gave slightly higher AP. All four Contra intervals included zero.
+Two initializations on each of R0F2 and R0F3 yielded four paired comparisons. Retaining path fusion improved Support AP in all four, by 0.78 points overall. The corresponding differences for provenance and dynamic four-valued components were +0.54 and +0.34 points. All four Contra intervals included zero.
 
-<img src="docs/figures/paper/Figure4-en.svg" alt="Figure 4. Development query coverage and fixed-model path interventions" width="100%">
+<img src="docs/figures/paper/Figure4-en.svg" alt="Figure 4. AP changes in four paired retraining runs" width="100%">
+
+Removing evidence tokens raised Support AP by 0.05 percentage points and Contra AP by 0.15. Both 95% intervals included zero. We retained these tokens to encode evidence types and mechanisms of action and to test their contribution separately from provenance. The ablation did not measure explanation quality.
+
+<img src="docs/figures/paper/Figure5-en.svg" alt="Figure 5. Evidence coverage, path deletion and changes in logits" width="100%">
 
 Holding models and candidates fixed on five development folds, bypassing path fusion at inference lowered Support AP from 0.8733 to 0.8692. Path weights help identify paths for inspection. Recomputing a score after deletion measures the impact on that prediction. [Path interventions and coverage](experiments/paper/README.md#components-and-paths)
 
-<a id="cold-disease-results"></a>
+<img src="docs/figures/paper/Figure6-en.svg" alt="Figure 6. Positive fraction, degree matching and entity holdouts" width="100%">
 
-## Disease and other entity holdouts
+### Candidate rankings
 
-Holding out diseases removes their incident edges in training and inference while retaining static features. Against task-specific HGTDR at epoch 300, EviHGT achieved 0.5703 vs. 0.5129 Support AP across 196 diseases, a difference of +5.74 [2.05, 9.60] points. Contra AP was 0.6690 vs. 0.7255 across 45 diseases, a difference of −5.64 [−14.96, 3.61] points. The alternative development-selected rule in Supplementary Table S8 gives +4.70 and −3.88 points.
+Three R0F0 development examples illustrate an AP gain, a loss and a tie. The orange line follows the same drug across the two rankings. The presence of an unlabeled candidate in the top ten does not establish treatment efficacy. [Plotted ranks and tie groups](docs/figures/paper/source/ranks.json)
 
-All four entity holdouts returned zero paths. PairMLP-D1 led both tasks on held-out drugs. The 2020–2023 first-approval cohort used one graph and feature snapshot for all 253 drugs. Of these, 12 accounted for the 95 Contra positives. Removing the drug with 56 positives left 32 of 79 diseases evaluable and shifted the Contra AP difference between EviHGT and PairMLP-D1 from +23.81 to −3.15 points. [Table 5 and leave-one-drug-out analysis](experiments/paper/README.md#entity-holdouts-and-first-approval-cohort)
+<img src="docs/figures/paper/Figure7-en.svg" alt="Figure 7. Candidate rankings for three diseases" width="100%">
 
 <a id="development-results"></a>
 

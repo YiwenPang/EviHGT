@@ -13,6 +13,6 @@
 
 HGTDR 重建版使用冻结的 BioBERT 名称向量和 ChemBERTa 分子特征，并处理输入缺失的情况。模型包含三层 HGT，每层宽度 64，使用八个注意力头。模型按关系做均值聚合，将各层输出拼接后输入带批归一化的 MLP。预测头的 dropout 为 0.2。损失函数保留上游模型按样本设定正例权重的做法。本地的 `HGTDR/src/runtime.py` 由原 notebook 整理而来，是额外依赖。记录的 SHA-256 为 `583c40f389a8395881703b8661bc1097150f4f36ca1cdbaac159b85d9f2b2fe8`。仓库附有 PyG 兼容层及其许可证。HGTDR-contra 实验沿用相同的单输出结构，将训练目标改为禁忌证。 [PyG 兼容层许可证](HGTDR/src/vendor/PYG_LICENSE)
 
-TxGNN 采用上游的 HeteroRGCN 和 DistMult。疾病原型索引和度数根据该折可见的训练正例确定。原始 `model.py` 可在固定提交中获取。兼容补丁将上游工具中 pandas DataFrame 的追加调用改为拼接。在固定版本的 TxGNN 仓库根目录执行 `git apply /path/to/utils-compat.patch`。 [兼容补丁](TxGNN/utils-compat.patch) · [TxGNN 许可证](TxGNN/LICENSE)
+TxGNN 采用上游的 HeteroRGCN 和 DistMult。疾病原型索引和度数根据该折可见的训练正例确定。原始 `model.py` 可在固定提交中获取。兼容补丁将上游工具中 pandas DataFrame 的追加调用改为拼接。若同级的两个仓库目录名为 `TxGNN` 和 `EviHGT`，在固定版本的 TxGNN 仓库根目录执行 `git apply ../EviHGT/experiments/native_adapters/TxGNN/utils-compat.patch`。 [兼容补丁](TxGNN/utils-compat.patch) · [TxGNN 许可证](TxGNN/LICENSE)
 
 源码校验值用于核验归档的项目适配器。源码还原工具会恢复原始训练命令所需的目录结构。运行这些命令需要相邻的研究检出目录、原生依赖、图和特征缓存，以及封存的折划分和模型选择记录。 [源码校验值](source_sha256.txt) · [源码还原](../replay.py) · [早期试验协议](../pilot/README.zh-CN.md) · [禁忌证适配器](../hgtdr_contra/README.zh-CN.md)

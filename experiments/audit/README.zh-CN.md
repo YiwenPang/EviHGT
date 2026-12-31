@@ -17,7 +17,7 @@ python experiments/audit/verify_r0.py
 如果本地保留了原始结果目录，以下命令还能核对产物摘要和候选身份，并从保存的逐疾病指标复算各折的宏平均 ROC-AUC、AP 和 NDCG@10。验证程序可利用原生模型保存的逐候选分数重建相应的面板摘要。
 
 ```sh
-python experiments/audit/verify_r0.py --research-root /path/to/original/EviHGT
+python experiments/audit/verify_r0.py --research-root ../EviHGT-research
 ```
 
 验证程序能唯一定位本地 R0 指标审计文件时，会直接使用该文件。也可以通过 `--artifact-index PATH` 指定此文件。若缺少索引或发现多份而无法确定，包含归档提交的 Git 克隆可以依据已记录的台账恢复产物的原始位置。各种方式都使用公开的文件校验值和面板标识。

@@ -2,6 +2,7 @@
 import importlib
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 import polars as pl
@@ -42,7 +43,7 @@ def test_registered_recipes_keep_original_r0f1_and_no_private_memberships():
         assert len(record['cycles']) == 3
         assert all(len(value) == 64 for value in record['membership_digests'].values())
         serialized = json.dumps(record)
-        assert 'C:\\' not in serialized and 'C:/' not in serialized
+        assert not re.search(r'"(?:[a-zA-Z]:[\\/]|/|\\\\)', serialized)
         assert not any(key in record for key in ('records', 'assignments', 'training_pairs'))
     with pytest.raises(ValueError, match='registered'):
         m.load_recipe('R9F0')

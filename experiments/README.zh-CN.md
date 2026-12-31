@@ -4,7 +4,7 @@
 
 [English](README.md)
 
-[论文结果与复核](paper/README.zh-CN.md)涵盖逐折留出、配对消融、实体留出和敏感性分析。在仓库根目录使用 Python 3.11 或更新版本运行 `python experiments/paper/verify.py` 即可检查汇总记录。下方可移植命令沿用原实验的开发面板、默认消融单元和检查点选择规则。
+[论文结果与复核](paper/README.zh-CN.md)涵盖逐折留出、配对消融、实体留出和敏感性分析。在仓库根目录使用 Python 3.11 或更新版本运行 `python experiments/paper/verify.py` 即可检查汇总记录。下方公开命令对应补充表 S1 的开发集比较、补充材料 S7 的早期消融与损失对照，以及 S8 中按开发集选择 HGTDR 的冷启动实验。表 1 的逐折留出评分、表 2 的配对重训和表 5 的 PairMLP-D1 留出对照使用研究版代码，汇总数据见 [paper/](paper/README.zh-CN.md)。
 
 <a id="run-from-the-source-databases"></a>
 
@@ -63,7 +63,7 @@ python main.py --experiment cold --smoke --cases cold_disease --skip-cold-hgtdr
 python experiments/run_checks.py
 ```
 
-该命令运行公开测试套件，检查五折台账与消融源码校验值，再训练并评估一个小型合成冷启动实例。测试数据来自本地或在运行时生成。要单独查看冷启动实例的输出，可运行 `python -B experiments/cold_start/synthetic/test_frozen_test_score.py`。程序会打印含检查点和 `test/metrics.json` 的临时目录。
+该命令检查论文汇总数据、五折台账与消融源码校验值，运行公开测试套件，再训练并评估一个小型合成冷启动实例。测试数据来自本地或在运行时生成。要单独查看冷启动实例的输出，可运行 `python -B experiments/cold_start/synthetic/test_frozen_test_score.py`。程序会打印含检查点和 `test/metrics.json` 的临时目录。
 
 只安装 Python 也可以运行 `python experiments/audit/verify_r0.py` 检查公开的分折台账，或运行 `python experiments/ablations/verify.py sources` 对照记录的校验值验证公开消融源码。
 
@@ -71,7 +71,7 @@ python experiments/run_checks.py
 
 ## 论文实验的输入
 
-归档运行流程使用下列输入，并保留原始产物标识、检查点和分析记录。
+归档实验需要下列研究文件，并保留原始产物标识、检查点和分析记录。示例用 `../EviHGT-research` 表示与公开版同级的研究目录，实际运行时按本机目录调整相对路径。
 
 | 实验 | 评估内容 | 归档流程所需输入 |
 | --- | --- | --- |
@@ -87,13 +87,13 @@ python experiments/run_checks.py
 
 [单折先导实验](pilot/README.zh-CN.md) 记录早期使用共同候选的治疗支持对比。[学习率实验](tuning/README.zh-CN.md) 记录 FULL 完成的五种学习率设置，以及如何依据验证目标选择学习率。
 
-[实验图与结果](../docs/experiments.md) · [论文中英双语图](../docs/manuscript_figures.zh-CN.md) · [可移植训练与评估](../docs/reproducibility.md)
+[实验图与结果](../docs/experiments.zh-CN.md) · [论文中英双语图](../docs/manuscript_figures.zh-CN.md) · [可移植训练与评估](../docs/reproducibility.md)
 
 <a id="restore-the-archived-source-layout"></a>
 
 ## 恢复归档源码布局
 
-历史运行凭证绑定当时使用的确切源码路径及校验值。在包含归档提交的 Git 克隆中运行以下命令，可将早期公开的源码树恢复到新目录。
+历史运行凭证绑定当时使用的确切源码路径及校验值。在含提交 `5251bd6ad157a169c23e42d0cc8d59d20f621fbd` 的 Git 克隆中运行以下命令，可将早期公开的源码树恢复到新目录。
 
 ```sh
 python experiments/replay.py --output ../evihgt-replay-source
